@@ -92,3 +92,15 @@ test("ultimoJSON: último objeto válido, cadenas con llaves y texto patológico
   assert.deepEqual(ultimoJSON(patologico), { ok: true });
   assert.ok(Date.now() - t0 < 2000, `tardó ${Date.now() - t0} ms`);
 });
+import { esTransitorio } from "../src/orquestador/pipeline.ts";
+test("429 transitorio se reintenta; cuota agotada no", () => {
+  assert.equal(esTransitorio('429: {"type":"rate_limit_error","message":"Rate limit exceeded. Please try again later."}'), true);
+  assert.equal(esTransitorio("You've hit your weekly limit · resets 8pm"), false);
+  assert.equal(esTransitorio("Individual quota reached"), false);
+});
+import { esFalloDeRed } from "../src/orquestador/pipeline.ts";
+test("fallos de red/streaming se reintentan; errores de configuración no", () => {
+  assert.equal(esFalloDeRed("verificador: Stream ended without finish_reason"), true);
+  assert.equal(esFalloDeRed("502 Bad Gateway"), true);
+  assert.equal(esFalloDeRed("Model access is disabled"), false);
+});

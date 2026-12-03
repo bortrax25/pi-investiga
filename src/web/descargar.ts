@@ -25,7 +25,12 @@ async function leerBytes(res: Response): Promise<Uint8Array> {
 
 async function pdfATexto(bytes: Uint8Array, url: string) {
   const { extractText, getMeta } = await import("unpdf");
-  const { text } = await extractText(bytes, { mergePages: true });
+  // pdf.js avisa por consola cuando faltan fuentes estándar (solo afectan al renderizado, no al texto): silenciar.
+  const warn = console.warn, log = console.log;
+  const ruido = (f: (...a: any[]) => void) => (...a: any[]) => { if (!/standardFontDataUrl|TT: |Warning: /.test(String(a[0]))) f(...a); };
+  console.warn = ruido(warn); console.log = ruido(log);
+  let text: string | string[];
+  try { ({ text } = await extractText(bytes, { mergePages: true })); } finally { console.warn = warn; console.log = log; }
   let titulo = url.split("/").pop() ?? url;
   try { const m = await getMeta(bytes); titulo = (m.info as any)?.Title || titulo; } catch {}
   return { titulo, autor: null, fechaPublicacion: null, texto: normalizar(text as string) };

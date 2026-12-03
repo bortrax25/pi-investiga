@@ -51,6 +51,20 @@ export const esLimite = (m: string) => /hit your .*limit|rate.?limit|usage limit
 /** Proveedor mal configurado (suscripción, región, acceso al modelo, clave): falla con el motivo claro. */
 export class ProveedorNoListo extends Error {}
 export const esProveedorNoListo = (m: string) => /subscription is required|Select Global|hosted outside|Model access is disabled|invalid.*api.?key|unauthori[sz]ed|\b40[13]\b/i.test(m);
+/** 429 por exceso de peticiones simultáneas (pasa solo): se reintenta. Distinto de la cuota agotada (pausa). */
+export const esTransitorio = (m: string) => /rate_limit_error|Rate limit exceeded|try again later|too many requests|overloaded|\b529\b/i.test(m) && !/quota|usage limit|weekly|monthly|hit your/i.test(m);
+const ESPERAS_429 = [20, 40, 80, 160, 300];
+/** Respuesta cortada, conexión caída, 5xx: errores pasajeros que se reintentan (distintos de configuración y cuota). */
+export const esFalloDeRed = (m: string) => /Stream ended|finish_reason|ECONNRESET|socket hang up|fetch failed|terminated|ETIMEDOUT|EAI_AGAIN|network|\b50[0234]\b|Bad Gateway|Service Unavailable/i.test(m);
+/** Tope global de llamadas simultáneas a modelos en este proceso (todas las investigaciones lo comparten). */
+const MAX_LLAMADAS = Number(process.env.PI_INVESTIGA_MAX_LLAMADAS ?? 8);
+let llamadasActivas = 0;
+const colaLlamadas: (() => void)[] = [];
+async function conCupo<T>(f: () => Promise<T>): Promise<T> {
+  if (llamadasActivas >= MAX_LLAMADAS) await new Promise<void>((r) => colaLlamadas.push(r));
+  else llamadasActivas++;
+  try { return await f(); } finally { const sig = colaLlamadas.shift(); if (sig) sig(); else llamadasActivas--; }
+}
 const abortar = (e: unknown) => e instanceof LimiteDeUso || e instanceof ProveedorNoListo || e instanceof ExaSinCuota;
 /** Clasifica un mensaje de error de proveedor en el tipo de error que corresponde. */
 export const errorDeProveedor = (rol: string, m: string) =>
@@ -147,8 +161,26 @@ export async function investigar(cfg: Config): Promise<Resultado> {
     const esDir = rol === "director";
     const motor = esDir ? cfg.director : cfg.operario;
     const full: LlamadaOpts = { ...opts, modelo: opts.modelo ?? (esDir ? cfg.modDirector : cfg.modOperario), thinking: THINKING[rol] ?? "medium", esfuerzo: esDir ? cfg.esfuerzoDirector ?? "medium" : undefined };
-    try { const r = await motor(rol, full, ctx); registrar(r._uso); return r; }
-    catch (e) { registrar((e as any)._uso); throw e; }
+    for (let intento = 0; ; intento++) {
+      try { const r = await conCupo(() => motor(rol, full, ctx)); registrar(r._uso); return r; }
+      catch (e) {
+        registrar((e as any)._uso);
+        // 429 transitorio (demasiadas peticiones simultáneas): reintentar con espera. La cuota agotada sí pausa.
+        if (e instanceof LimiteDeUso && esTransitorio(e.message) && intento < ESPERAS_429.length) {
+          const s = ESPERAS_429[intento];
+          log(`  ${rol}: límite de peticiones del proveedor; reintento ${intento + 1} en ${s} s`);
+          await new Promise((r) => setTimeout(r, s * 1000 + Math.random() * 3000));
+          continue;
+        }
+        // Fallo de red o de streaming del proveedor (pasa solo): dos reintentos.
+        if (!abortar(e) && esFalloDeRed((e as Error).message) && intento < 2) {
+          log(`  ${rol}: fallo pasajero del proveedor (${(e as Error).message.slice(0, 60)}); reintento ${intento + 1}`);
+          await new Promise((r) => setTimeout(r, 10_000 * (intento + 1)));
+          continue;
+        }
+        throw e;
+      }
+    }
   }
 
   async function todas<T>(ps: Promise<T>[]): Promise<T[]> {
@@ -338,12 +370,16 @@ export async function investigar(cfg: Config): Promise<Resultado> {
         prompt: `Pregunta: ${pregunta}\nPlantilla (${perfil}): ${PLANTILLA[perfil] ?? PLANTILLA.general}\n${dato({ subpreguntas: subs, contradicciones: contrad })}${correcciones}` });
       log(`redactor v${vuelta + 1}: ${String(d.result).trim().split("\n")[0].slice(0, 100)}`);
       const herrV = ["informe_leer", "evidencia_consultar", "fuente_leer", "verificacion_guardar"];
-      await llamar("verificador", { sistema: leerAgente("verificador"), herramientas: herrV, prompt: "Verifica el último borrador." });
+      // El verificador nunca tumba la corrida: si falla, se sigue y el informe queda con verificación incompleta.
+      const verificar = async (prompt: string) => {
+        try { await llamar("verificador", { sistema: leerAgente("verificador"), herramientas: herrV, prompt }); }
+        catch (e) { if (abortar(e)) throw e; log(`  verificador FALLÓ: ${(e as Error).message.slice(0, 120)}`); }
+      };
+      await verificar("Verifica el último borrador.");
       let faltan = ev.guardarVerificacion([]).faltan_por_verificar;
       if (faltan.length) {
         log(`verificador dejó ${faltan.length} citas sin veredicto; reintento con esas`);
-        await llamar("verificador", { sistema: leerAgente("verificador"), herramientas: herrV,
-          prompt: `Verifica SOLO estas afirmaciones citadas en el último borrador y guarda un veredicto para cada una con verificacion_guardar: ${faltan.join(", ")}` });
+        await verificar(`Verifica SOLO estas afirmaciones citadas en el último borrador y guarda un veredicto para cada una con verificacion_guardar: ${faltan.join(", ")}`);
         faltan = ev.guardarVerificacion([]).faltan_por_verificar;
       }
       incompleta = faltan.length;

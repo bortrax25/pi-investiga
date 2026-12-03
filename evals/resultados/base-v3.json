@@ -1,0 +1,45 @@
+{
+  "etiqueta": "base-v3",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "estandar",
+  "agregados": {
+    "preguntas": 1,
+    "citas_respaldadas": 0,
+    "cobertura_2_fuentes": 0,
+    "contradicciones_conocidas": 0,
+    "hechos_clave": 0,
+    "sin_intervencion": 0,
+    "fuente_primaria": 0,
+    "cifras_sin_cita": 0,
+    "usd_total": 0.06995739200000001,
+    "minutos_medios": 4.2857
+  },
+  "filas": [
+    {
+      "id": "fin-4",
+      "perfil": "finanzas",
+      "estado": "PAUSADA",
+      "motivo": "429: {\"type\":\"rate_limit_error\",\"message\":\"Rate limit exceeded. Please try again later.\"}",
+      "minutos": 4.2857,
+      "hechos": [
+        {
+          "id": "ingresos-130.5",
+          "ok": false
+        },
+        {
+          "id": "data-center",
+          "ok": false
+        }
+      ],
+      "contradicciones": [
+        {
+          "id": "total-vs-datacenter",
+          "ok": false
+        }
+      ],
+      "dominio_primario": false,
+      "usd": 0.06995739200000001
+    }
+  ]
+}
