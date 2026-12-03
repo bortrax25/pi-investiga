@@ -9,7 +9,7 @@ import { RAIZ, ultimoJSON, errorDeProveedor, type Motor, type Respuesta, type Us
 
 const SERVIDOR_MCP = join(RAIZ, "src/sim/servidor-mcp.ts");
 const fallar = (rol: string, m: string, u?: Uso) => Object.assign(errorDeProveedor(rol, m), { _uso: u });
-const PLAZO_MS = 15 * 60_000;
+const PLAZO_MS = 10 * 60_000; // una llamada normal tarda < 5 min; más es un proveedor colgado
 /** Plazo duro: pase lo que pase con el proceso, la promesa se resuelve (no hay esperas infinitas). */
 function conPlazo(p: import("node:child_process").ChildProcess, rol: string, rej: (e: unknown) => void) {
   return setTimeout(() => { try { p.kill("SIGKILL"); } catch {} rej(fallar(rol, `sin respuesta tras ${PLAZO_MS / 60000} min (proceso ${p.pid})`)); }, PLAZO_MS);

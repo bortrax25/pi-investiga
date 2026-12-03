@@ -55,7 +55,7 @@ export const esProveedorNoListo = (m: string) => /subscription is required|Selec
 export const esTransitorio = (m: string) => /rate_limit_error|Rate limit exceeded|try again later|too many requests|overloaded|\b529\b/i.test(m) && !/quota|usage limit|weekly|monthly|hit your/i.test(m);
 const ESPERAS_429 = [20, 40, 80, 160, 300];
 /** Respuesta cortada, conexión caída, 5xx: errores pasajeros que se reintentan (distintos de configuración y cuota). */
-export const esFalloDeRed = (m: string) => /Stream ended|finish_reason|ECONNRESET|socket hang up|fetch failed|terminated|ETIMEDOUT|EAI_AGAIN|network|\b50[0234]\b|Bad Gateway|Service Unavailable/i.test(m);
+export const esFalloDeRed = (m: string) => /sin respuesta tras|Connection error|Stream ended|finish_reason|ECONNRESET|socket hang up|fetch failed|terminated|ETIMEDOUT|EAI_AGAIN|network|\b50[0234]\b|Bad Gateway|Service Unavailable/i.test(m);
 /** Tope global de llamadas simultáneas a modelos en este proceso (todas las investigaciones lo comparten). */
 const MAX_LLAMADAS = Number(process.env.PI_INVESTIGA_MAX_LLAMADAS ?? 8);
 let llamadasActivas = 0;

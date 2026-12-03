@@ -103,4 +103,5 @@ test("fallos de red/streaming se reintentan; errores de configuración no", () =
   assert.equal(esFalloDeRed("verificador: Stream ended without finish_reason"), true);
   assert.equal(esFalloDeRed("502 Bad Gateway"), true);
   assert.equal(esFalloDeRed("Model access is disabled"), false);
+  assert.equal(esFalloDeRed("lector: sin respuesta tras 10 min (proceso 123)"), true);
 });
