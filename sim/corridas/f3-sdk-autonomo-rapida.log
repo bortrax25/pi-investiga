@@ -1,0 +1,48 @@
+[   0s] investigación 2026-12-03-que-tan-rapido-crecio-la-economia-peruan-762464 · general · rapida · director=opencode-go/kimi-k3.1-pro operarios=opencode-go/deepseek-v4.1-flash
+[   8s] brief: Determinar la tasa de crecimiento del PBI real de Perú en 2025 y explicar los principales motores de
+[  28s] plan: 4 subpreguntas
+[  28s] ronda 1: búsqueda en 4 subpreguntas
+[  43s]   buscador Q2: 23 resultados → 5 candidatas
+[  47s]   buscador Q3: 24 resultados → 7 candidatas
+[  51s]   buscador Q4: 32 resultados → 8 candidatas
+[  61s]   buscador Q1: 28 resultados → 7 candidatas
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 32
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 21
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 32
+Warning: TT: invalid function id: 136
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: invalid function id: 136
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 21
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: invalid function id: 136
+[  88s] descarga: 11/12 ok
+[ 120s]   lector S1,S2: **Resumen**
+[ 124s]   lector S5,S6: 16 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 130s]   lector S3,S4: He registrado afirmaciones útiles de ambas fuentes.
+[ 139s]   lector S9: 12 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S9 sí aportó, pero con u
+[ 152s]   lector S7,S8: He registrado 12 afirmaciones (5 de S7, 7 de S8), todas aceptadas.
+[ 199s] cotejador: +9 contradicciones
+[ 334s] redactor v1: informe v1 guardado, 95 citas
+[ 493s] verificador: 52 citas; no_respalda=0 parcial=1
+[ 595s] ENTREGADA en 9.9 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-03-que-tan-rapido-crecio-la-economia-peruan-762464/informe.md
+Informe listo (aprobar_con_cambios) → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-03-que-tan-rapido-crecio-la-economia-peruan-762464/informe.md

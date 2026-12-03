@@ -2,7 +2,8 @@
 
 Claude Code (con el Pro del usuario) **construye** este proyecto. El sistema **corre en pi** con modelos de OpenCode Go.
 
-- Leer `ARQUITECTURA.md` antes de cualquier cambio de arquitectura.
+- Leer `ARQUITECTURA.md` antes de cualquier cambio de arquitectura (estructura actual en §15).
+- La lógica vive en `src/orquestador/pipeline.ts`; los motores solo transportan llamadas. No duplicar lógica en `src/pi/` ni en `src/sim/`.
 - Pi se extiende, no se bifurca: todo va en este paquete, instalable con `pi install`.
 - Prohibido: el OAuth de Claude Pro/Max dentro de pi o en cualquier harness de terceros (`pi-cc-patch`, `pi-claude-max` y similares). Opus solo entra en el modo sesión, desde Claude Code.
 - Subagentes de `agents/`: nunca `bash` ni escritura fuera de su carpeta de trabajo.

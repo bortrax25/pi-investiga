@@ -13,6 +13,7 @@ Banco de prueba: `src/sim/correr.ts` (misma máquina de estados que irá en pi).
 | r3 | Opus | estandar | 11,9 min | 28 | 115 | 100 % | 93,7 % | 0 |
 | r4 (búsqueda determinista + auditor) | Opus | rapida | 7,6 min | 4 | 14 | 100 % | 100 % (tras la corrección) | 0 |
 | **d1 (configuración elegida: Opus + DeepSeek en pi)** | Opus medium | estandar | ~34 min (32 + 2 de `--continuar`) | 32 | 204 | 100 % | 97,1 % | 0 |
+| **f3 (fase 3: /investiga dentro de pi, SDK, Director autónomo Kimi)** | kimi-k3.1-pro | rapida | 9,9 min | 9 | 67 | 100 % | **98,1 %** | 0 |
 | a2 (agy) | Gemini 4 Hydrogen high | rapida | 5,7 min | 6 | 17 | 100 % | — (el verificador no guardó veredictos) | 0 |
 | a3 (agy) | Gemini 4 Hydrogen high | rapida | 4,6 min | 4 | 12 | 100 % | 91,7 % | 0 |
 | a4 (agy) | Gemini 4 Hydrogen high | rapida | — | — | — | — | — | — (cuota de Antigravity agotada: se reinicia en ~7 días) |
@@ -65,6 +66,8 @@ Pregunta de todas: "¿Qué tan rápido creció la economía peruana en 2025 y cu
 
 20. **Primera corrida real con DeepSeek (d1):** es la mejor hasta ahora. Cobertura con ≥2 fuentes 100 %, 35 contradicciones, solo 7 % de descargas fallidas (con el buscador agéntico eran 32–44 %: Exa entrega páginas con texto), 97,1 % de citas respaldadas y 0 hechos sin cita. Costo de Go: $0,26 a precio de catálogo según pi, 2 % de la ventana de 5 h según `/v1/usage` (≈$0,40, redondeado). Opus: $2,50 equivalentes, inflados por 3 revisiones finales rechazadas. Tardó más que con Haiku (DeepSeek es más lento y más exhaustivo: 227 citas en el primer borrador).
 21. **La revisión final de Opus falló 3 veces por cifras sin cita y la corrida terminó sin informe.** → Resuelto: en el último intento las frases sin cita se eliminan de forma determinista (y quedan listadas en limitaciones); si Opus falla igual, se entrega el borrador verificado marcado "sin revisión final del Director". `--continuar <carpeta>` retoma desde la revisión final; así se recuperó d1 en 2 minutos.
+
+22. **Fase 3 funcionando (f3):** `/investiga` corre dentro de pi; los operarios son sesiones del SDK en el mismo proceso, con las herramientas de evidencia como `customTools` sobre la misma BD. El Director autónomo (Kimi K3.1 Pro por Go) planificó y revisó sin rechazos. Primera corrida que supera el umbral de citas (98,1 % ≥ 98 %), con cobertura de 2 fuentes al 100 % y 0 hechos sin cita. Costo: $0,26 según pi (Director $0,15, operarios $0,10), 1 % de la ventana de 5 h de Go, **sin usar el Pro**.
 
 ## Costo y uso (r2, USD equivalente de API; con Pro no se cobra, pero consume la ventana de 5 h)
 

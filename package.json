@@ -9,12 +9,21 @@
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
-    "mcp": "node src/sim/servidor-mcp.ts"
+    "mcp": "node src/sim/servidor-mcp.ts",
+    "sim": "node src/sim/correr.ts"
   },
   "dependencies": {
     "@mozilla/readability": "0.6.0",
     "ajv": "8.20.0",
     "linkedom": "0.18.15",
     "unpdf": "2.2.1"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/pi/investiga.ts"
+    ]
   }
 }

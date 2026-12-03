@@ -328,6 +328,22 @@ Motores de simulación que siguen disponibles: `--motor claude` (Haiku) y `--mot
 
 Pendiente para usar Go: suscripción activa + región **Global** en la consola de OpenCode (DeepSeek se aloja fuera de EE. UU. y Europa). Hasta entonces el motor `pi` falla en 2 s con exit 3 y el motivo.
 
+## 15. Fase 3: paquete de pi (rev. 5)
+
+```
+src/orquestador/pipeline.ts   máquina de estados, independiente del motor (investigar(cfg) → ENTREGADA | PAUSADA | FALLIDA)
+src/orquestador/motor-sdk.ts  operarios como sesiones del SDK de pi en el mismo proceso (customTools + allowlist; sin builtins, extensiones ni skills)
+src/orquestador/motores.ts    motores por proceso: claude (Director en modo sesión / Haiku), agy (Gemini), piCli (pi -p)
+src/pi/investiga.ts           extensión del paquete: /investiga, /investiga continuar <id>, /investiga estado <id>
+src/sim/correr.ts             CLI de simulación sobre el mismo pipeline
+```
+
+- **Instalar:** `pi install ~/Developer/pi-investiga` (o probar sin instalar: `pi -e ./src/pi/investiga.ts`).
+- **Usar:** `/investiga "pregunta" --profundidad estandar [--perfil p] [--director sesion|autonomo|<proveedor/modelo>]`. Sin interfaz: `pi -p '/investiga "…"'`.
+- **Director `sesion`** (por defecto): Opus por `claude -p --effort medium` (cliente oficial, tu Pro). **`autonomo`**: `opencode-go/kimi-k3.1-pro` por el SDK, todo dentro de Go.
+- Las investigaciones se guardan en `./investigaciones` del directorio donde corre pi (o en `PI_INVESTIGA_DIR`).
+- Paralelismo por defecto 6 (Go lo admite: una `estandar` usa ~2 % de la ventana de 5 h).
+
 ## Fuentes
 
 - [Anthropic prohíbe usar suscripciones en harnesses de terceros — The Register](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access)
