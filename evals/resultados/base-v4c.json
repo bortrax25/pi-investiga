@@ -1,0 +1,96 @@
+{
+  "etiqueta": "base-v4c",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "estandar",
+  "agregados": {
+    "preguntas": 1,
+    "citas_respaldadas": 0.9767441860465116,
+    "cobertura_2_fuentes": 1,
+    "contradicciones_conocidas": 1,
+    "hechos_clave": 1,
+    "sin_intervencion": 1,
+    "fuente_primaria": 1,
+    "cifras_sin_cita": 0,
+    "usd_total": 0.31126672600000005,
+    "minutos_medios": 23.0507
+  },
+  "filas": [
+    {
+      "id": "fin-1",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 23.0507,
+      "hechos": [
+        {
+          "id": "lima-1.97",
+          "ok": true
+        },
+        {
+          "id": "meta-1-3",
+          "ok": true
+        }
+      ],
+      "contradicciones": [
+        {
+          "id": "lima-vs-nacional",
+          "ok": true
+        }
+      ],
+      "dominio_primario": true,
+      "usd": 0.31126672600000005,
+      "metricas": {
+        "investigacion": "2026-12-03-cual-fue-la-inflacion-de-peru-en-2024-y--ab2d44",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 48,
+        "descargas_ok": 21,
+        "descargas_fallidas": 11,
+        "errores_descarga": [
+          {
+            "error": "texto útil insuficiente (¿página con JS o muro de pago?)",
+            "n": 9
+          },
+          {
+            "error": "HTTP 403",
+            "n": 2
+          }
+        ],
+        "fuentes": 18,
+        "afirmaciones": 71,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 13,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 1,
+          "respalda": 42
+        },
+        "citas_respaldadas": 0.9767441860465116,
+        "informe_final": true,
+        "citas_S_en_informe": 77,
+        "fuentes_citadas": 15,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "elperuano.pe",
+          "gob.pe",
+          "rpp.pe",
+          "andina.pe",
+          "bbvaresearch.com",
+          "inei.gob.pe",
+          "estadisticas.bcrp.gob.pe",
+          "gestion.pe",
+          "thedocs.worldbank.org",
+          "ipe.org.pe"
+        ]
+      }
+    }
+  ]
+}
