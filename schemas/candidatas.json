@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/candidatas.json",
+  "title": "candidatas",
+  "description": "Salida del buscador: elige y puntúa resultados de la lista que recibió (por índice, nunca URLs inventadas).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["elegidas"],
+  "properties": {
+    "elegidas": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["indice", "relevancia", "autoridad", "motivo"],
+        "properties": {
+          "indice": { "type": "integer", "minimum": 0 },
+          "relevancia": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "autoridad": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "motivo": { "type": "string", "minLength": 3, "maxLength": 200 }
+        }
+      }
+    }
+  }
+}

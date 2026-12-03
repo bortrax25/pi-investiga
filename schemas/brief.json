@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/brief.json",
+  "title": "brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "objetivo",
+    "alcance",
+    "idioma_informe",
+    "perfil",
+    "profundidad",
+    "fecha_corte",
+    "fuentes_preferidas",
+    "dominios_vetados",
+    "supuestos"
+  ],
+  "properties": {
+    "objetivo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "alcance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "idioma_informe": {
+      "type": "string",
+      "enum": [
+        "es",
+        "en"
+      ]
+    },
+    "perfil": {
+      "type": "string",
+      "enum": [
+        "finanzas",
+        "derecho-pe",
+        "tecnico",
+        "general"
+      ]
+    },
+    "profundidad": {
+      "type": "string",
+      "enum": [
+        "rapida",
+        "estandar",
+        "profunda"
+      ]
+    },
+    "fecha_corte": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fuentes_preferidas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 20
+    },
+    "dominios_vetados": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 50
+    },
+    "supuestos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "maxItems": 10
+    }
+  }
+}

@@ -1,0 +1,68 @@
+[   0s] investigación 2026-12-02-que-tan-rapido-crecio-la-economia-peruan-8fk4 · general · estandar · director=opus operarios=haiku
+[   9s] brief: Determinar cuánto creció la economía peruana en 2025 (variación porcentual real anual del PBI) y cuá
+[  32s] plan: 6 subpreguntas
+[  32s] ronda 1: búsqueda en 6 subpreguntas
+[  52s]   buscador Q1: Q1: 7 guardadas
+[  54s]   buscador Q4: Q4: 7 guardadas
+[  54s]   buscador Q2: Q2: 6 guardadas
+[  61s]   buscador Q3: Q3: 7 guardadas
+[  76s]   buscador Q5: Q5: 8 guardadas
+[  78s]   buscador Q6: Q6: 8 guardadas
+[  82s] descarga: 16/24 ok
+[ 100s]   lector S3,S4: 4 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S3 y S4.
+
+Ambas fuentes son listad
+[ 101s]   lector S1,S2: 7 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S2.
+
+Notas para el Director:
+- **Q
+[ 115s]   lector S5,S6: 3 afirmaciones aceptadas para S5 y 5 para S6 (8 en total), con 1 rechazo.
+
+**Rechazadas: 1.** Fue la
+[ 125s]   lector S7,S8: 10 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Una observación sobre u
+[ 130s]   lector S9,S10: 15 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Ambas fuentes son comun
+[ 131s]   lector S11,S12: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+S11 (Scotiabank) aporta 
+[ 157s]   lector S13,S14: 13 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Las dos fuentes cubren 
+[ 187s] huecos: BUSQUEDA (abiertas 5)
+[ 187s] ronda 2: búsqueda en 5 subpreguntas
+[ 207s]   buscador Q5: Q5: 8 guardadas
+[ 212s]   buscador Q1: Q1: 4 guardadas
+
+Envié 7 candidatas, pero el registro confirmó solo 4 y no listó
+[ 212s]   buscador Q4: Q4: 8 guardadas
+[ 214s]   buscador Q2: Q2: 7 guardadas
+[ 227s]   buscador Q6: Q6: 6 guardadas
+[ 232s] descarga: 14/20 ok
+[ 245s]   lector S20,S21: 2 afirmaciones aceptadas, 0 rechazadas. Fuentes sin datos útiles: S21 (solo contiene la ficha del in
+[ 246s]   lector S15,S16: 3 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles para 2025: S15 y S16.
+
+Ambas fuente
+[ 262s]   lector S5,S19: 12 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Notas:
+- **S5 (INEI, Q2
+[ 262s]   lector S17,S18: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Puntos a tener en cuenta
+[ 265s]   lector S24,S25: 5 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S24.
+
+- **S25** (Itaú, nota del 24
+[ 282s]   lector S26,S27: 8 afirmaciones aceptadas, 0 rechazadas. Fuentes sin datos útiles para 2025: S26, que solo da previsi
+[ 284s]   lector S22,S23: 11 afirmaciones aceptadas, 0 rechazadas. Se registró 1 contradicción (C1).
+
+Fuentes sin datos útiles
+[ 356s] redactor v1: informe v1 guardado, 131 citas.
+[ 418s] verificador: 85 citas; no_respalda=0 parcial=6 · Verifiqué las 82 afirmaciones citadas en el borrador y guardé los veredictos. `f
+[ 478s] redactor v2: informe v2 guardado, 139 citas.
+[ 542s] verificador: 85 citas; no_respalda=0 parcial=3 · **Resumen de veredictos:** 85 afirmaciones verificadas. 82 respaldadas, 3 parcia
+[ 611s]   director: salida inválida (RECHAZADO: 4 frase(s) con cifras sin cita [A#]: «Una fila numérica de un cuadro del INEI contiene los valores 3,5 y 3,4.), reintento 1
+[ 677s]   director: salida inválida (RECHAZADO: 5 frase(s) con cifras sin cita [A#]: «Una fila de un cuadro del INEI contiene los valores 3,5 y 3,4.» · «**In), reintento 2
+[ 742s] ENTREGADA en 12.4 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-02-que-tan-rapido-crecio-la-economia-peruan-8fk4/informe.md

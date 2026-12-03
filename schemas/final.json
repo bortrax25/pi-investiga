@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/final.json",
+  "title": "final",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "veredicto",
+    "cambios",
+    "conclusiones",
+    "limitaciones"
+  ],
+  "properties": {
+    "veredicto": {
+      "type": "string",
+      "enum": [
+        "aprobar",
+        "aprobar_con_cambios",
+        "rehacer_redaccion"
+      ]
+    },
+    "cambios": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "ubicacion",
+          "instruccion"
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "reordenar",
+              "matizar",
+              "quitar",
+              "reescribir_sin_hechos_nuevos"
+            ]
+          },
+          "ubicacion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "instruccion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          }
+        }
+      }
+    },
+    "conclusiones": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "limitaciones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "maxItems": 10
+    }
+  }
+}

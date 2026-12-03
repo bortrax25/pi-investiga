@@ -1,0 +1,8 @@
+!investigaciones/.gitkeep
+*.db
+.claude/settings.local.json
+dist/
+investigaciones/*
+node_modules/
+sim/corridas/*.jsonl
+sim/corridas/*.err

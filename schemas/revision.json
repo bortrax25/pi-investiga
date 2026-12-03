@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/revision.json",
+  "title": "revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decisiones",
+    "nuevas_subpreguntas",
+    "contradicciones_a_explicar"
+  ],
+  "properties": {
+    "decisiones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "subpregunta_id",
+          "accion",
+          "motivo"
+        ],
+        "properties": {
+          "subpregunta_id": {
+            "type": "string",
+            "pattern": "^Q[0-9]+(\\.[0-9]+)*$"
+          },
+          "accion": {
+            "type": "string",
+            "enum": [
+              "cerrar",
+              "buscar_mas"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "consultas": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "accion": {
+              "const": "buscar_mas"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "consultas"
+          ]
+        }
+      }
+    },
+    "nuevas_subpreguntas": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "texto",
+          "criterio_de_respuesta",
+          "consultas"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Q[0-9]+(\\.[0-9]+)*$"
+          },
+          "padre_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^Q[0-9]+(\\.[0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "criterio_de_respuesta": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "consultas": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "contradicciones_a_explicar": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+[   0s] investigación 2026-12-02-que-tan-rapido-crecio-la-economia-peruan-1y09 · general · rapida · director=haiku operarios=haiku
+[   8s] brief: Determinar la tasa de crecimiento anual del PBI real de Perú en 2025 (variación porcentual frente a 
+[  19s] plan: 4 subpreguntas
+[  19s] ronda 1: búsqueda en 4 subpreguntas
+[  39s]   buscador Q1: Q1: 7 guardadas
+[  39s]   buscador Q3: Q3: 6 guardadas
+[  40s]   buscador Q2: Q2: 7 guardadas
+[  42s]   buscador Q4: Q4: 7 guardadas
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: undefined function: 21
+Warning: TT: invalid function id: 136
+Warning: TT: invalid function id: 136
+Warning: TT: invalid function id: 136
+Warning: TT: invalid function id: 136
+Warning: TT: undefined function: 32
+Warning: TT: undefined function: 32
+[  45s] descarga: 11/12 ok
+[  60s]   lector S1,S2: 2 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Ambas fuentes son notas 
+[  66s]   lector S7,S8: 6 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Ambas fuentes coinciden 
+[  75s]   lector S3,S4: 8 afirmaciones aceptadas, 0 rechazadas.
+
+Fuentes sin datos útiles: S3. Es un índice de series del BC
+[  86s]   lector S5,S6: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S5 (la fuente del BCRP solo contie
+[  96s]   lector S9,S10: 10 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Notas sobre la cobertur
+[ 117s] redactor v1: informe v1 guardado, 60 citas.
+[ 151s] verificador: 34 citas; no_respalda=0 parcial=3 · **Resumen de veredictos:** 34 afirmaciones verificadas (A1–A35, sin A14, que el 
+[ 176s] redactor v2: informe v2 guardado, 60 citas.
+[ 206s] verificador: 34 citas; no_respalda=0 parcial=1 · **Resumen de veredictos:** 34 afirmaciones verificadas (A1–A35, sin A14, que el 
+[ 249s] ENTREGADA en 4.1 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-02-que-tan-rapido-crecio-la-economia-peruan-1y09/informe.md

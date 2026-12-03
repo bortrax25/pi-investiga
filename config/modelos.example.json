@@ -1,0 +1,12 @@
+{
+  "director":  { "modo": "autonomo", "modelo": "opencode-go/kimi-k3.1-pro", "respaldo": "opencode-go/qwen4-max", "thinking": "high" },
+  "operarios": { "modelo": "opencode-go/claude-haiku-5-5", "respaldo": "opencode-go/glm-5.3-flash" },
+  "thinking":  { "normalizador": "low", "buscador": "low", "lector": "medium", "redactor": "medium", "verificador": "high", "critico": "high" },
+  "paralelo_max": 4,
+  "topes_usd_go": {
+    "rapida":   { "director": 0.25, "total": 0.60 },
+    "estandar": { "director": 0.50, "total": 1.50 },
+    "profunda": { "director": 1.00, "total": 4.00 }
+  },
+  "go_limites_usd": { "ventana_5h": 12, "semana": null, "mes": null }
+}

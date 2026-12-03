@@ -1,0 +1,16 @@
+[   0s] investigación 2026-12-03-que-tan-rapido-crecio-la-economia-peruan-25hi · general · rapida · director=gemini-4-hydrogen-high operarios=agy:gemini-4-hydrogen-low
+[  12s] brief: Determinar la tasa de crecimiento del PBI real de la economía peruana en 2025 e identificar los prin
+[  31s] plan: 4 subpreguntas
+[  31s] ronda 1: búsqueda en 4 subpreguntas
+[  70s]   buscador Q4: Q4: 8 guardadas · 1 turnos, 56k tokens entrada
+[  72s]   buscador Q1: Q1: 7 guardadas · 1 turnos, 56k tokens entrada
+[  72s]   buscador Q3: Q3: 7 guardadas · 1 turnos, 58k tokens entrada
+[  74s]   buscador Q2: Q2: 7 guardadas · 1 turnos, 63k tokens entrada
+[  78s] descarga: 6/12 ok
+[ 107s]   lector S1,S2: 6 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 118s]   lector S5,S6: 3 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S6.
+[ 132s]   lector S3,S4: 8 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 184s] cotejador: +5 contradicciones · 5 contradicciones marcadas (dato: 1, agregado: 1, redondeo: 3)
+[ 231s] redactor v1: informe v1 guardado, 41 citas
+[ 277s] verificador: 0 citas; no_respalda=0 parcial=0 · No es posible completar la verificación de las afirmaciones del borrador debido 
+[ 344s] ENTREGADA en 5.7 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-03-que-tan-rapido-crecio-la-economia-peruan-25hi/informe.md

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/evento.json",
+  "title": "evento",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ts",
+    "investigacion_id",
+    "estado",
+    "actor",
+    "tipo"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "investigacion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estado": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "orquestador",
+        "director",
+        "normalizador",
+        "buscador",
+        "lector",
+        "redactor",
+        "verificador",
+        "critico",
+        "presupuesto",
+        "web"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "llamada",
+        "herramienta",
+        "transicion",
+        "error",
+        "pausa"
+      ]
+    },
+    "modelo": {
+      "type": "string"
+    },
+    "tokens_in": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tokens_out": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "usd_go": {
+      "type": "number",
+      "minimum": 0
+    },
+    "detalle": {
+      "type": "string"
+    }
+  }
+}

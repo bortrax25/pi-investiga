@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "evidencia": { "type": "stdio", "command": "node", "args": ["src/sim/servidor-mcp.ts"] }
+  }
+}

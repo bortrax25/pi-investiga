@@ -1,0 +1,70 @@
+[   0s] investigación 2026-12-03-que-tan-rapido-crecio-la-economia-peruan-hx02 · general · estandar · director=opus operarios=claude:haiku
+[  10s] brief: Determinar cuánto creció la economía peruana en 2025 (variación anual del PBI real) y cuáles fueron 
+[  35s] plan: 7 subpreguntas
+[  35s] ronda 1: búsqueda en 7 subpreguntas
+[  52s]   buscador Q1: Q1: 8 guardadas · 6 turnos, 93k tokens entrada
+[  55s]   buscador Q4: Q4: 6 guardadas · 5 turnos, 75k tokens entrada
+[  55s]   buscador Q2: Q2: 7 guardadas · 6 turnos, 95k tokens entrada
+[  56s]   buscador Q3: Q3: 7 guardadas · 6 turnos, 96k tokens entrada
+[  72s]   buscador Q5: Q5: 7 guardadas · 6 turnos, 96k tokens entrada
+[  76s]   buscador Q7: Q7: 7 guardadas · 6 turnos, 95k tokens entrada
+[  76s]   buscador Q6: Q6: 8 guardadas · 6 turnos, 97k tokens entrada
+[  83s] descarga: 16/28 ok
+[ 111s]   lector S1,S2: 7 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna para Q2 (S1 y S2 aportan d
+[ 116s]   lector S5,S6: 4 afirmaciones aceptadas, 1 rechazada (la del II trimestre se registró de nuevo con otro fragmento l
+[ 125s]   lector S9,S10: 5 afirmaciones aceptadas, 0 rechazadas. Fuentes sin datos útiles: S10 (la página del BCRP solo muest
+[ 132s]   lector S13,S14: **0 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S13, S14.**
+
+- **S13 (FMI, decla
+[ 134s]   lector S7,S8: 17 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Ambas fuentes son infor
+[ 135s]   lector S3,S4: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S4.
+
+- **S3** (INEI, Producción Na
+[ 138s]   lector S11,S12: 6 afirmaciones aceptadas, 0 rechazadas.
+
+Fuentes sin datos útiles: ninguna.
+
+Notas para el cotejo:
+-
+[ 150s]   lector S15: 6 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Todas son de S15 (nota d
+[ 184s] cotejador: +2 contradicciones · 2 contradicciones marcadas (dato: 0, periodo: 2, metodo: 0, agregado: 0, redondeo: 0).
+
+Am
+[ 211s] huecos: BUSQUEDA (abiertas 7)
+[ 211s] ronda 2: búsqueda en 7 subpreguntas
+[ 230s]   buscador Q2: Q2: 5 guardadas · 5 turnos, 69k tokens entrada
+[ 231s]   buscador Q3: Q3: 4 guardadas · 6 turnos, 94k tokens entrada
+[ 231s]   buscador Q1: Q1: 3 guardadas · 6 turnos, 94k tokens entrada
+[ 233s]   buscador Q4: Q4: 5 guardadas · 6 turnos, 97k tokens entrada
+[ 249s]   buscador Q5: Q5: 6 guardadas (4 registradas por el sistema; las otras 2 n · 6 turnos, 95k tokens entrada
+[ 250s]   buscador Q7: Q7: 6 guardadas · 6 turnos, 96k tokens entrada
+[ 252s]   buscador Q6: Q6: 8 guardadas · 6 turnos, 102k tokens entrada
+[ 258s] descarga: 15/27 ok
+[ 278s]   lector S16,S17: 7 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S17 (solo es la ficha del informe 
+[ 279s]   lector S22,S23: 8 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna. Ambas fuentes aportaron d
+[ 286s]   lector S18,S19: 8 afirmaciones aceptadas, 1 rechazada (la de Minería e Hidrocarburos en S19, que se aceptó en el rei
+[ 304s]   lector S24,S25: 5 afirmaciones aceptadas, 0 descartadas (una fragmento de S25 fue rechazada al primer intento y acep
+[ 307s]   lector S28: 7 afirmaciones aceptadas, 0 rechazadas. Fuentes sin datos útiles: ninguna.
+
+Todas son de S28 (BBVA R
+[ 309s]   lector S20,S21: 13 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+- **S20** (Gestión, Q3)
+[ 324s]   lector S26,S27: 11 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Desglose:
+- **S26 (Scot
+[ 383s] cotejador: +15 contradicciones · 17 contradicciones marcadas (dato: 5, metodo: 1, periodo: 11).
+
+- **dato (5):** I trimestr
+[ 446s] redactor v1: informe v1 guardado, 138 citas
+[ 517s] verificador: 80 citas; no_respalda=0 parcial=4 · ## Resumen de veredictos
+
+Verifiqué 80 citas [A#] del borrador. `faltan_por_veri
+[ 569s] redactor v2: informe v2 guardado, 137 citas.
+[ 643s] verificador: 79 citas; no_respalda=0 parcial=5 · Verifiqué las 79 citas distintas del borrador. Todas quedaron guardadas y `falta
+[ 714s] ENTREGADA en 11.9 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-03-que-tan-rapido-crecio-la-economia-peruan-hx02/informe.md

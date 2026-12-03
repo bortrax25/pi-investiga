@@ -1,0 +1,20 @@
+{
+  "name": "pi-investiga",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de investigación con evidencia citada, sobre pi",
+  "engines": {
+    "node": ">=25"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "mcp": "node src/sim/servidor-mcp.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "ajv": "8.20.0",
+    "linkedom": "0.18.15",
+    "unpdf": "2.2.1"
+  }
+}

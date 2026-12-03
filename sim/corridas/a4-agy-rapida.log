@@ -1,0 +1,19 @@
+[   0s] investigación 2026-12-03-que-tan-rapido-crecio-la-economia-peruan-fdb2ad · general · rapida · director=gemini-4-hydrogen-high operarios=agy:gemini-4-hydrogen-low
+[  14s] brief: Determinar la tasa de crecimiento del PBI de Perú en 2025 e identificar los principales sectores y f
+[  37s] plan: 4 subpreguntas
+[  37s] ronda 1: búsqueda en 4 subpreguntas
+[  46s] PAUSADA en BUSQUEDA: ERROR
+file:///Users/miguelangelquispetito/Developer/pi-investiga/src/evidencia/db.ts:80
+    const estado = (this.db.prepare("select estado from investigacion limit 1").get()       )?.estado ?? null;
+                            ^
+
+Error: database is not open
+    at Evidencia.evento (file:///Users/miguelangelquispetito/Developer/pi-investiga/src/evidencia/db.ts:80:29)
+    at ChildProcess.<anonymous> (file:///Users/miguelangelquispetito/Developer/pi-investiga/src/sim/correr.ts:117:10)
+    at ChildProcess.emit (node:events:509:20)
+    at maybeClose (node:internal/child_process:1108:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:305:5) {
+  code: 'ERR_INVALID_STATE'
+}
+
+Node.js v25.9.0

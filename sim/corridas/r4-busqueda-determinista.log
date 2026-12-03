@@ -1,0 +1,23 @@
+[   0s] investigación 2026-12-03-que-tan-rapido-crecio-la-economia-peruan-4a66d3 · general · rapida · director=opus operarios=claude:haiku
+[  55s] brief: Determinar la tasa de crecimiento anual del PBI real de Perú en 2025 (variación porcentual frente a 
+[ 109s] plan: 4 subpreguntas
+[ 109s] ronda 1: búsqueda en 4 subpreguntas
+[ 110s]   búsqueda Q4: 4 consultas fallaron (IMF Peru Article IV 2025 growth drivers: Exa HTTP 429)
+[ 110s]   búsqueda Q4: sin resultados
+[ 110s]   búsqueda Q2: 4 consultas fallaron (Perú 2025 crecimiento sectorial construcción comercio servicios BCRP: Exa HTTP 4)
+[ 110s]   búsqueda Q2: sin resultados
+[ 111s]   búsqueda Q3: 3 consultas fallaron (Perú 2025 inversión privada crecimiento récord demanda interna: Exa HTTP 429)
+[ 111s]   búsqueda Q1: 2 consultas fallaron (BCRP Reporte de Inflación PBI 2025 crecimiento Perú: Exa HTTP 429)
+[ 123s]   buscador Q1: 14 resultados → 5 candidatas · 12k tokens entrada
+[ 126s]   buscador Q3: 8 resultados → 6 candidatas · 9k tokens entrada
+[ 129s] descarga: 4/6 ok
+[ 175s]   lector S1,S2: 5 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+
+Ambas fuentes tienen el 
+[ 184s]   lector S3,S4: 8 afirmaciones aceptadas, 1 rechazada (se reintentó una vez y la segunda versión fue aceptada; la re
+[ 224s] cotejador: +6 contradicciones · 6 contradicciones marcadas (dato: 4, redondeo: 2).
+[ 260s] redactor v1: informe v1 guardado, 42 citas.
+[ 305s] verificador: 14 citas; no_respalda=0 parcial=7 · **Veredictos guardados:** 14 afirmaciones (A1–A14). 7 respaldadas y 7 parciales,
+[ 357s] redactor v2: informe v2 guardado, 39 citas.
+[ 396s] verificador: 14 citas; no_respalda=0 parcial=0 · **Resumen de veredictos:** los 14 fragmentos (A1 a A14) quedaron guardados como 
+[ 456s] ENTREGADA en 7.6 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-03-que-tan-rapido-crecio-la-economia-peruan-4a66d3/informe.md

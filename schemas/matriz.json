@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/matriz.json",
+  "title": "matriz",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "investigacion_id",
+    "ronda",
+    "ronda_max",
+    "subpreguntas"
+  ],
+  "properties": {
+    "investigacion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ronda": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ronda_max": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "subpreguntas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "texto",
+          "criterio",
+          "estado",
+          "afirmaciones",
+          "contradicciones",
+          "fuentes_distintas"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Q[0-9]+(\\.[0-9]+)*$"
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterio": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "abierta",
+              "cerrada",
+              "sin_respuesta"
+            ]
+          },
+          "afirmaciones": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "texto",
+                "fuente_id",
+                "autoridad",
+                "confianza",
+                "fecha_dato"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "fuente_id": {
+                  "type": "integer"
+                },
+                "autoridad": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "confianza": {
+                  "type": "string",
+                  "enum": [
+                    "alta",
+                    "media",
+                    "baja"
+                  ]
+                },
+                "fecha_dato": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "contradicciones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "a",
+                "b",
+                "tipo",
+                "nota"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "a": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                },
+                "nota": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "dato",
+                    "periodo",
+                    "metodo",
+                    "agregado",
+                    "redondeo"
+                  ]
+                }
+              }
+            }
+          },
+          "fuentes_distintas": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

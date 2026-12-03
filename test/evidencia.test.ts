@@ -1,0 +1,84 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Evidencia } from "../src/evidencia/db.ts";
+import { normalizar } from "../src/evidencia/normalizar.ts";
+import { comprobarUrl } from "../src/web/descargar.ts";
+
+const brief = { objetivo: "x", alcance: "y", idioma_informe: "es", perfil: "general", profundidad: "rapida", fecha_corte: null, fuentes_preferidas: [], dominios_vetados: ["malo.com"], supuestos: [] };
+const plan = { resumen: "r", subpreguntas: [1, 2, 3].map((i) => ({ id: `Q${i}`, texto: `t${i}`, criterio_de_respuesta: "c", consultas: ["q"] })) };
+const texto = normalizar("La inflación en Perú cerró 2025 en 1,9 %, según el BCRP. “Esto es una cita” — dijo el presidente.\n\nOtro   párrafo.");
+
+function nueva() {
+  const e = new Evidencia(":memory:");
+  e.crear("t", "p", "general", "rapida");
+  e.db.prepare("update investigacion set brief_json = ?").run(JSON.stringify(brief));
+  e.guardarPlan(plan);
+  const f = e.guardarFuente({ url: "https://bcrp.gob.pe/nota?utm_source=x", titulo: "Nota", autor: null, fechaPublicacion: null, texto }, 5, "Q1");
+  return { e, f };
+}
+
+test("normaliza comillas, guiones y espacios", () => {
+  assert.equal(normalizar("“a”  —\n b"), '"a" - b');
+});
+test("acepta fragmento literal aunque venga con tipografía distinta", () => {
+  const { e, f } = nueva();
+  const id = e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: f, texto: "Inflación 2025: 1,9 %", fragmento_exacto: "“Esto es una cita” — dijo", confianza: "alta", fecha_dato: "2025" });
+  assert.ok(id > 0);
+});
+test("rechaza fragmento parafraseado", () => {
+  const { e, f } = nueva();
+  assert.throws(() => e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: f, texto: "x", fragmento_exacto: "La inflación de Perú cerró 2025 en 1,9 %", confianza: "alta", fecha_dato: null }), /RECHAZADA/);
+});
+test("deduplica fuente por URL canónica", () => {
+  const { e, f } = nueva();
+  const g = e.guardarFuente({ url: "https://www.bcrp.gob.pe/nota", titulo: "Nota", autor: null, fechaPublicacion: null, texto: texto + " extra" }, 5, "Q2");
+  assert.equal(g, f);
+});
+test("rechaza dominios vetados y plan inválido", () => {
+  const { e } = nueva();
+  assert.equal(e.guardarCandidatas("Q1", [{ url: "https://sub.malo.com/a", relevancia: 5, autoridad: 5 }]).guardadas, 0);
+  assert.throws(() => e.guardarPlan({ resumen: "r", subpreguntas: [] }), /esquema plan/);
+});
+test("informe rechaza citas inexistentes y exporta [S#]", () => {
+  const { e, f } = nueva();
+  const a = e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: f, texto: "t", fragmento_exacto: "según el BCRP", confianza: "alta", fecha_dato: null });
+  assert.throws(() => e.guardarInforme("Hecho [A999]."), /inexistentes/);
+  e.guardarInforme(`Hecho [A${a}].`);
+  const r = e.guardarFinal({ veredicto: "aprobar", cambios: [], conclusiones: "c", limitaciones: [] }, `Hecho [A${a}][A${a}].`);
+  assert.match(r.markdown, new RegExp(`Hecho \\[S${f}\\]\\.`));
+});
+test("SSRF: bloquea IPs privadas y protocolos raros", async () => {
+  for (const u of ["http://127.0.0.1/", "http://169.254.169.254/latest", "http://[::1]/", "file:///etc/passwd", "http://localhost:8080"])
+    await assert.rejects(comprobarUrl(u));
+});
+test("detecta frases con cifras sin cita", () => {
+  const md = "# Título 2025\n\nEl PBI creció 3,44% en 2025 según el INEI.\n\n- Construcción creció 6,7% [A3].\n\n### Q1: sobre 2025\n\nNo hay datos suficientes para concluir.";
+  assert.deepEqual(Evidencia.frasesSinCita(md), ["El PBI creció 3,44% en 2025 según el INEI."]);
+});
+test("contradicciones: tipadas, entre fuentes distintas y sin duplicar", () => {
+  const { e, f } = nueva();
+  const g = e.guardarFuente({ url: "https://gestion.pe/x", titulo: "G", autor: null, fechaPublicacion: null, texto: "El PBI de 2024 creció 3,5 % según el medio." }, 4, "Q1");
+  const a = e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: f, texto: "PBI 2024: 3,33 %", fragmento_exacto: "según el BCRP", confianza: "alta", fecha_dato: "2024" });
+  const a2 = e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: f, texto: "otra", fragmento_exacto: "Otro párrafo.", confianza: "media", fecha_dato: null });
+  const b = e.agregarAfirmacion({ subpregunta_id: "Q1", fuente_id: g, texto: "PBI 2024: 3,5 %", fragmento_exacto: "creció 3,5 % según el medio", confianza: "media", fecha_dato: "2024" });
+  assert.ok(e.marcarContradiccion(b, a, "dato", "3,5 vs 3,33"));
+  assert.throws(() => e.marcarContradiccion(a, b, "dato", "otra vez"), /duplicada/);
+  assert.throws(() => e.marcarContradiccion(a, a2, "dato", "misma fuente"), /misma fuente/);
+  assert.throws(() => e.marcarContradiccion(a, b, "opinion", "x"), /tipo inválido/);
+  assert.equal(e.matriz().subpreguntas[0].contradicciones[0].tipo, "dato");
+});
+import { validarArgumentos } from "../src/comun/validar.ts";
+test("argumentos de herramientas: error nombra faltantes, sobrantes y firma", () => {
+  const esq = { type: "object", additionalProperties: false, required: ["items"], properties: { items: { type: "array", items: { type: "object", additionalProperties: false, required: ["afirmacion_id", "veredicto"], properties: { afirmacion_id: { type: "integer" }, veredicto: { enum: ["respalda", "parcial", "no_respalda"] } } } } } };
+  assert.doesNotThrow(() => validarArgumentos("v", esq, { items: [{ afirmacion_id: 1, veredicto: "respalda" }] }));
+  assert.throws(() => validarArgumentos("v", esq, { verificaciones: [] }), /Faltan: items\. No existen: verificaciones\..*Firma esperada: \{items: \[\{afirmacion_id: integer, veredicto: respalda\|parcial\|no_respalda\}\]\}/);
+  assert.throws(() => validarArgumentos("v", esq, { items: [{ afirmacion_id: 1, estado: "respalda" }] }), /Faltan: items\/0\/veredicto\. No existen: items\/0\/estado/);
+});
+test("quitarFrasesSinCita elimina solo los hechos sin cita", () => {
+  const md = "## Respuesta\n\nSegún el INEI, la economía creció **3,4% en 2025**. La construcción creció 6,7% [A3].\n\n- El MEF proyectaba 4,0%.\n- Exportaciones +5,9% [A4].";
+  const r = Evidencia.quitarFrasesSinCita(md);
+  assert.equal(r.quitadas.length, 2);
+  assert.equal(Evidencia.frasesSinCita(r.markdown).length, 0);
+  assert.match(r.markdown, /construcción creció 6,7% \[A3\]/);
+  assert.match(r.markdown, /Exportaciones \+5,9% \[A4\]/);
+});
