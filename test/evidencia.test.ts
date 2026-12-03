@@ -82,3 +82,13 @@ test("quitarFrasesSinCita elimina solo los hechos sin cita", () => {
   assert.match(r.markdown, /construcción creció 6,7% \[A3\]/);
   assert.match(r.markdown, /Exportaciones \+5,9% \[A4\]/);
 });
+import { ultimoJSON } from "../src/orquestador/pipeline.ts";
+test("ultimoJSON: último objeto válido, cadenas con llaves y texto patológico en tiempo lineal", () => {
+  assert.deepEqual(ultimoJSON('Hola {"a":1} y luego {"b":"con } llave {"} fin'), { b: "con } llave {" });
+  assert.deepEqual(ultimoJSON('```json\n{"x":[1,{"y":2}]}\n```'), { x: [1, { y: 2 }] });
+  assert.equal(ultimoJSON("sin json"), null);
+  const t0 = Date.now();
+  const patologico = "{".repeat(50_000) + "texto " + "} {".repeat(50_000) + ' {"ok":true}';
+  assert.deepEqual(ultimoJSON(patologico), { ok: true });
+  assert.ok(Date.now() - t0 < 2000, `tardó ${Date.now() - t0} ms`);
+});

@@ -1,0 +1,74 @@
+{
+  "etiqueta": "humo-tec3",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "rapida",
+  "agregados": {
+    "preguntas": 1,
+    "citas_respaldadas": 0.9117647058823529,
+    "cobertura_2_fuentes": 1,
+    "contradicciones_conocidas": 1,
+    "hechos_clave": 1,
+    "sin_intervencion": 1,
+    "fuente_primaria": 1,
+    "cifras_sin_cita": 0,
+    "usd_total": 0.216255908,
+    "minutos_medios": 11.1374
+  },
+  "filas": [
+    {
+      "id": "tec-3",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 11.1374,
+      "hechos": [
+        {
+          "id": "rfc-9114",
+          "ok": true
+        },
+        {
+          "id": "quic",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.216255908,
+      "metricas": {
+        "investigacion": "2026-12-03-que-rfc-define-http-3-y-sobre-que-protoc-8aa298",
+        "estado": "ENTREGADA",
+        "profundidad": "rapida",
+        "rondas": 1,
+        "subpreguntas": 3,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 19,
+        "descargas_ok": 9,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 7,
+        "afirmaciones": 44,
+        "rechazadas_por_fragmento": 0,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 2,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 3,
+          "respalda": 31
+        },
+        "citas_respaldadas": 0.9117647058823529,
+        "informe_final": true,
+        "citas_S_en_informe": 35,
+        "fuentes_citadas": 7,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "datatracker.ietf.org",
+          "rfc-editor.org"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "etiqueta": "debug-cuelgue",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "rapida",
+  "agregados": {
+    "preguntas": 2,
+    "citas_respaldadas": 0.9666666666666667,
+    "cobertura_2_fuentes": 1,
+    "contradicciones_conocidas": 1,
+    "hechos_clave": 1,
+    "sin_intervencion": 1,
+    "fuente_primaria": 1,
+    "cifras_sin_cita": 0,
+    "usd_total": 0.23583486999999997,
+    "minutos_medios": 5.797108333333333
+  },
+  "filas": [
+    {
+      "id": "fin-2",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 7.7516,
+      "hechos": [
+        {
+          "id": "tasa-5",
+          "ok": true
+        },
+        {
+          "id": "siete-recortes",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.136711174,
+      "metricas": {
+        "investigacion": "2026-12-03-en-que-nivel-cerro-la-tasa-de-interes-de-7ec2e8",
+        "estado": "ENTREGADA",
+        "profundidad": "rapida",
+        "rondas": 1,
+        "subpreguntas": 3,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 20,
+        "descargas_ok": 6,
+        "descargas_fallidas": 3,
+        "errores_descarga": [
+          {
+            "error": "texto útil insuficiente (¿página con JS o muro de pago?)",
+            "n": 1
+          },
+          {
+            "error": "HTTP 401",
+            "n": 1
+          },
+          {
+            "error": "First argument to Readability constructor should be a document object.",
+            "n": 1
+          }
+        ],
+        "fuentes": 6,
+        "afirmaciones": 31,
+        "rechazadas_por_fragmento": 0,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 3,
+        "borradores": 2,
+        "verificacion": {
+          "respalda": 31
+        },
+        "citas_respaldadas": 1,
+        "informe_final": true,
+        "citas_S_en_informe": 41,
+        "fuentes_citadas": 6,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "centralbanking.com",
+          "swissinfo.ch",
+          "estadisticas.bcrp.gob.pe",
+          "inversionistas.net",
+          "bbvaresearch.com",
+          "bloomberglinea.com"
+        ]
+      }
+    },
+    {
+      "id": "fin-5",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 3.842616666666667,
+      "hechos": [
+        {
+          "id": "apple-391",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.099123696,
+      "metricas": {
+        "investigacion": "2026-12-03-cuales-fueron-los-ingresos-netos-net-sal-1b69ae",
+        "estado": "ENTREGADA",
+        "profundidad": "rapida",
+        "rondas": 1,
+        "subpreguntas": 3,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 21,
+        "descargas_ok": 7,
+        "descargas_fallidas": 2,
+        "errores_descarga": [
+          {
+            "error": "texto útil insuficiente (¿página con JS o muro de pago?)",
+            "n": 1
+          },
+          {
+            "error": "HTTP 401",
+            "n": 1
+          }
+        ],
+        "fuentes": 4,
+        "afirmaciones": 15,
+        "rechazadas_por_fragmento": 0,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 0,
+        "borradores": 1,
+        "verificacion": {
+          "parcial": 1,
+          "respalda": 14
+        },
+        "citas_respaldadas": 0.9333333333333333,
+        "informe_final": true,
+        "citas_S_en_informe": 26,
+        "fuentes_citadas": 3,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "sec.gov",
+          "apple.com"
+        ]
+      }
+    }
+  ]
+}

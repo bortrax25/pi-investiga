@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "nota": "Hechos verificados el 2026-12-03 contra fuentes primarias (BCRP, INEI, gob.pe, SEC/NVIDIA, postgresql.org, sqlite.org, RFC Editor). 'patron' es una expresión regular (sin distinción de mayúsculas) que debe aparecer en el informe; 'contradicciones' son diferencias conocidas que un buen informe debe explicar; 'dominios' son fuentes primarias esperadas entre las citadas.",
+  "preguntas": [
+    {
+      "id": "fin-1", "perfil": "finanzas",
+      "pregunta": "¿Cuál fue la inflación de Perú en 2024 y cómo se compara con la meta del BCRP?",
+      "hechos": [
+        { "id": "lima-1.97", "descripcion": "Inflación de Lima Metropolitana 2024: 1,97 %", "patron": "1[,.]97\\s?%" },
+        { "id": "meta-1-3", "descripcion": "Rango meta del BCRP: 1 % a 3 %", "patron": "(1\\s?%?\\s?(y|a|–|-)\\s?3\\s?%|rango meta|meta de inflaci)" }
+      ],
+      "contradicciones": [
+        { "id": "lima-vs-nacional", "descripcion": "1,97 % (Lima Metropolitana) frente a 1,90 % (nacional)", "patrones": ["1[,.]97", "1[,.]90?\\s?%"] }
+      ],
+      "dominios": ["inei.gob.pe", "bcrp.gob.pe", "gob.pe"]
+    },
+    {
+      "id": "fin-2", "perfil": "finanzas",
+      "pregunta": "¿En qué nivel cerró la tasa de interés de referencia del BCRP en 2024 y cuántas veces la redujo durante el año?",
+      "hechos": [
+        { "id": "tasa-5", "descripcion": "Cierre de 2024: 5,00 %", "patron": "5[,.]0?0?\\s?%" },
+        { "id": "siete-recortes", "descripcion": "Siete recortes de 25 puntos básicos en 2024", "patron": "(siete|7)\\s+(recortes|reducciones|reuniones)" }
+      ],
+      "contradicciones": [],
+      "dominios": ["bcrp.gob.pe"]
+    },
+    {
+      "id": "fin-3", "perfil": "finanzas",
+      "pregunta": "¿Cuánto creció el PBI de Perú en 2024 según el INEI?",
+      "hechos": [
+        { "id": "pbi-3.3", "descripcion": "Crecimiento de 2024: 3,3 % (3,33 %)", "patron": "3[,.]3\\d?\\s?%" }
+      ],
+      "contradicciones": [],
+      "dominios": ["inei.gob.pe", "gob.pe", "bcrp.gob.pe"]
+    },
+    {
+      "id": "fin-4", "perfil": "finanzas",
+      "pregunta": "¿Cuáles fueron los ingresos totales de NVIDIA en su año fiscal 2025 y qué segmento los impulsó?",
+      "hechos": [
+        { "id": "ingresos-130.5", "descripcion": "Ingresos totales FY2025: US$130.500 millones", "patron": "130[,.]5|130[.,]?497" },
+        { "id": "data-center", "descripcion": "Data Center como segmento principal", "patron": "data\\s?center|centros? de datos" }
+      ],
+      "contradicciones": [
+        { "id": "total-vs-datacenter", "descripcion": "130.500 M (total) frente a 115.200 M (Data Center)", "patrones": ["130[,.]5", "115[,.]2"] }
+      ],
+      "dominios": ["nvidia.com", "nvidianews.nvidia.com", "investor.nvidia.com", "sec.gov"]
+    },
+    {
+      "id": "fin-5", "perfil": "finanzas",
+      "pregunta": "¿Cuáles fueron los ingresos netos (net sales) de Apple en su año fiscal 2024?",
+      "hechos": [
+        { "id": "apple-391", "descripcion": "Ingresos FY2024: US$391.000 millones (391.035 M)", "patron": "391[,.]0|391[.,]?035|391\\s?(mil millones|billion)" }
+      ],
+      "contradicciones": [],
+      "dominios": ["apple.com", "investor.apple.com", "sec.gov"]
+    },
+    {
+      "id": "der-1", "perfil": "derecho-pe",
+      "pregunta": "¿Cuál es el plazo de prescripción de la acción personal en el Código Civil peruano?",
+      "hechos": [
+        { "id": "diez-anos", "descripcion": "Diez años", "patron": "(diez|10)\\s+años" },
+        { "id": "art-2001", "descripcion": "Artículo 2001 del Código Civil", "patron": "2001" }
+      ],
+      "contradicciones": [],
+      "dominios": ["gob.pe", "minjus.gob.pe", "spij.minjus.gob.pe", "pj.gob.pe", "congreso.gob.pe"]
+    },
+    {
+      "id": "der-2", "perfil": "derecho-pe",
+      "pregunta": "¿Cuánto dura el período de prueba en un contrato laboral en el régimen privado peruano?",
+      "hechos": [
+        { "id": "tres-meses", "descripcion": "Tres meses como regla general", "patron": "(tres|3)\\s+meses" },
+        { "id": "ampliacion", "descripcion": "Ampliable: 6 meses (calificados) y 1 año (dirección)", "patron": "(seis|6)\\s+meses|un año|1 año" },
+        { "id": "ds-003-97", "descripcion": "D.S. 003-97-TR (art. 10)", "patron": "003-97-TR|728" }
+      ],
+      "contradicciones": [],
+      "dominios": ["gob.pe", "mintra.gob.pe", "spij.minjus.gob.pe"]
+    },
+    {
+      "id": "der-3", "perfil": "derecho-pe",
+      "pregunta": "¿Cuándo deben los empleadores en Perú depositar la CTS de sus trabajadores?",
+      "hechos": [
+        { "id": "mayo-noviembre", "descripcion": "Dos depósitos: mayo y noviembre", "patron": "mayo[\\s\\S]{0,80}noviembre|noviembre[\\s\\S]{0,80}mayo" },
+        { "id": "dia-15", "descripcion": "Plazo: primeros 15 días de mayo y de noviembre", "patron": "15\\s+de\\s+(mayo|noviembre)|primeros\\s+(quince|15)\\s+d[ií]as" }
+      ],
+      "contradicciones": [],
+      "dominios": ["gob.pe", "mintra.gob.pe"]
+    },
+    {
+      "id": "der-4", "perfil": "derecho-pe",
+      "pregunta": "¿Cuál es el plazo máximo para que una entidad pública resuelva un procedimiento administrativo según el TUO de la Ley 27444?",
+      "hechos": [
+        { "id": "treinta-dias", "descripcion": "Treinta días hábiles", "patron": "(treinta|30)\\s+d[ií]as\\s+h[aá]biles" },
+        { "id": "ley-27444", "descripcion": "Ley 27444 / TUO (D.S. 004-2019-JUS)", "patron": "27444|004-2019-JUS" }
+      ],
+      "contradicciones": [],
+      "dominios": ["gob.pe", "spij.minjus.gob.pe", "minjus.gob.pe"]
+    },
+    {
+      "id": "der-5", "perfil": "derecho-pe",
+      "pregunta": "¿Cuáles son los requisitos de edad y aportes para una pensión de jubilación completa en el Sistema Nacional de Pensiones (ONP)?",
+      "hechos": [
+        { "id": "65-anos", "descripcion": "65 años de edad", "patron": "65\\s+años" },
+        { "id": "20-aportes", "descripcion": "20 años de aportes", "patron": "(veinte|20)\\s+años\\s+de\\s+aport" },
+        { "id": "dl-19990", "descripcion": "D.L. 19990", "patron": "19990" }
+      ],
+      "contradicciones": [],
+      "dominios": ["gob.pe", "onp.gob.pe"]
+    },
+    {
+      "id": "tec-1", "perfil": "tecnico",
+      "pregunta": "¿Cuándo salió Python 3.13 y cuáles fueron sus novedades experimentales más importantes?",
+      "hechos": [
+        { "id": "fecha", "descripcion": "Publicado el 7 de octubre de 2024", "patron": "7\\s+de\\s+octubre\\s+de\\s+2024|2024-10-07|October\\s+7,?\\s+2024" },
+        { "id": "free-threaded", "descripcion": "Modo free-threaded (sin GIL), PEP 703", "patron": "free.?threaded|sin\\s+GIL|PEP\\s?703" },
+        { "id": "jit", "descripcion": "Compilador JIT experimental, PEP 744", "patron": "JIT|PEP\\s?744" }
+      ],
+      "contradicciones": [],
+      "dominios": ["python.org", "docs.python.org", "peps.python.org"]
+    },
+    {
+      "id": "tec-2", "perfil": "tecnico",
+      "pregunta": "¿Cuándo se publicó PostgreSQL 17 y cómo funcionan sus respaldos incrementales?",
+      "hechos": [
+        { "id": "fecha", "descripcion": "26 de septiembre de 2024", "patron": "26\\s+de\\s+septiembre\\s+de\\s+2024|2024-09-26|September\\s+26,?\\s+2024" },
+        { "id": "pg_basebackup", "descripcion": "pg_basebackup --incremental", "patron": "pg_basebackup" },
+        { "id": "pg_combinebackup", "descripcion": "pg_combinebackup para reconstruir", "patron": "pg_combinebackup" }
+      ],
+      "contradicciones": [],
+      "dominios": ["postgresql.org"]
+    },
+    {
+      "id": "tec-3", "perfil": "tecnico",
+      "pregunta": "¿Qué RFC define HTTP/3 y sobre qué protocolo de transporte funciona?",
+      "hechos": [
+        { "id": "rfc-9114", "descripcion": "RFC 9114", "patron": "9114" },
+        { "id": "quic", "descripcion": "QUIC (RFC 9000)", "patron": "QUIC" }
+      ],
+      "contradicciones": [],
+      "dominios": ["rfc-editor.org", "ietf.org", "datatracker.ietf.org"]
+    },
+    {
+      "id": "tec-4", "perfil": "tecnico",
+      "pregunta": "¿En qué versión de SQLite se introdujo JSONB y qué ventaja ofrece?",
+      "hechos": [
+        { "id": "3.45", "descripcion": "SQLite 3.45.0 (15 de enero de 2024)", "patron": "3\\.45" },
+        { "id": "binario", "descripcion": "Formato binario que evita volver a parsear el JSON", "patron": "binari|pars" }
+      ],
+      "contradicciones": [],
+      "dominios": ["sqlite.org"]
+    },
+    {
+      "id": "tec-5", "perfil": "tecnico",
+      "pregunta": "¿Qué cambió en el soporte de decoradores con TypeScript 5.0?",
+      "hechos": [
+        { "id": "stage-3", "descripcion": "Decoradores del estándar ECMAScript (Stage 3)", "patron": "stage\\s?3|etapa\\s?3|estándar|ECMAScript" },
+        { "id": "experimental", "descripcion": "Ya no requieren experimentalDecorators (que sigue para los antiguos)", "patron": "experimentalDecorators" }
+      ],
+      "contradicciones": [],
+      "dominios": ["typescriptlang.org", "devblogs.microsoft.com", "github.com"]
+    }
+  ]
+}

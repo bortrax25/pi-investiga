@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs"
 import { join } from "node:path";
 import { Evidencia } from "../evidencia/db.ts";
 import { descargar } from "../web/descargar.ts";
-import { buscarVarias } from "../web/buscar.ts";
+import { buscarVarias, ExaSinCuota } from "../web/buscar.ts";
 import { validar } from "../comun/validar.ts";
 
 export const RAIZ = join(import.meta.dirname, "..", "..");
@@ -51,15 +51,40 @@ export const esLimite = (m: string) => /hit your .*limit|rate.?limit|usage limit
 /** Proveedor mal configurado (suscripción, región, acceso al modelo, clave): falla con el motivo claro. */
 export class ProveedorNoListo extends Error {}
 export const esProveedorNoListo = (m: string) => /subscription is required|Select Global|hosted outside|Model access is disabled|invalid.*api.?key|unauthori[sz]ed|\b40[13]\b/i.test(m);
-const abortar = (e: unknown) => e instanceof LimiteDeUso || e instanceof ProveedorNoListo;
+const abortar = (e: unknown) => e instanceof LimiteDeUso || e instanceof ProveedorNoListo || e instanceof ExaSinCuota;
 /** Clasifica un mensaje de error de proveedor en el tipo de error que corresponde. */
 export const errorDeProveedor = (rol: string, m: string) =>
   esLimite(m) ? new LimiteDeUso(m) : esProveedorNoListo(m) ? new ProveedorNoListo(m) : new Error(`${rol}: ${m.slice(0, 300)}`);
 
-/** Extrae el último objeto JSON de un texto (motores sin salida estructurada nativa). */
+/** Extrae el último objeto JSON de un texto (motores sin salida estructurada nativa).
+ *  Lineal: un solo recorrido que empareja llaves respetando cadenas, y luego intenta parsear como máximo
+ *  los 20 objetos de primer nivel más cercanos al final. (La versión anterior era cuadrática y, con una
+ *  respuesta larga, bloqueaba el hilo de Node durante minutos y con él todas las investigaciones.) */
 export function ultimoJSON(t: string): unknown {
-  for (let i = t.lastIndexOf("{"); i >= 0; i = t.lastIndexOf("{", i - 1)) {
-    try { return JSON.parse(t.slice(i, t.lastIndexOf("}") + 1)); } catch {}
+  const spans: [number, number][] = [];
+  let prof = 0, ini = -1, enCadena = false, escape = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (enCadena) {
+      if (escape) escape = false;
+      else if (c === "\\") escape = true;
+      else if (c === '"') enCadena = false;
+      continue;
+    }
+    if (c === '"' && prof > 0) enCadena = true;
+    else if (c === "{") { if (prof++ === 0) ini = i; }
+    else if (c === "}" && prof > 0) { if (--prof === 0) spans.push([ini, i + 1]); }
+  }
+  for (let k = spans.length - 1, n = 0; k >= 0 && n < 20; k--, n++) {
+    try { return JSON.parse(t.slice(spans[k][0], spans[k][1])); } catch {}
+  }
+  // Respaldo (llaves sueltas sin cerrar antes del JSON): emparejar hacia atrás desde los últimos 20 "}".
+  for (let fin = t.lastIndexOf("}"), n = 0; fin >= 0 && n < 20; fin = t.lastIndexOf("}", fin - 1), n++) {
+    let p = 0;
+    for (let i = fin; i >= 0; i--) {
+      if (t[i] === "}") p++;
+      else if (t[i] === "{" && --p === 0) { try { return JSON.parse(t.slice(i, fin + 1)); } catch {} break; }
+    }
   }
   return null;
 }
@@ -233,7 +258,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       log(`ronda ${ronda}: búsqueda en ${abiertas.length} subpreguntas`);
       await todas(abiertas.map((s) => sem(async () => {
         try {
-          const { resultados, errores } = await buscarVarias(s.consultas, 8);
+          const { resultados, errores, sinCuota } = await buscarVarias(s.consultas, 8);
+          if (sinCuota) throw new ProveedorNoListo(sinCuota.message);
           if (errores.length) log(`  búsqueda ${s.id}: ${errores.length} consultas fallaron (${errores[0].slice(0, 80)})`);
           if (!resultados.length) { log(`  búsqueda ${s.id}: sin resultados`); return; }
           const lista = resultados.slice(0, 24).map((r, i) => ({ i, titulo: r.titulo.slice(0, 120), url: r.url, fecha: r.fecha, extracto: r.extracto }));

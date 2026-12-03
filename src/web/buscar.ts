@@ -2,6 +2,22 @@
 // y el modelo solo puntúa una lista compacta. Proveedor por defecto: Exa MCP público (sin clave),
 // el mismo que usa pi-web-access en modo zero-config.
 import { urlCanonica } from "../evidencia/db.ts";
+import { execFileSync } from "node:child_process";
+
+/** Clave de Exa (opcional): EXA_API_KEY o el Llavero de macOS (servicio "exa"). Sin clave se usa la cuota
+ *  gratuita compartida del MCP público, que se agota rápido (429 "free MCP rate limit"). */
+let claveExa: string | null | undefined;
+function exaKey(): string | null {
+  if (claveExa !== undefined) return claveExa;
+  claveExa = process.env.EXA_API_KEY ?? null;
+  if (!claveExa && process.platform === "darwin") {
+    try { claveExa = execFileSync("security", ["find-generic-password", "-ws", "exa"], { encoding: "utf8", timeout: 5000, stdio: ["ignore", "pipe", "ignore"] }).trim() || null; } catch { claveExa = null; }
+  }
+  return claveExa;
+}
+
+/** La cuota gratuita sin cuenta se agotó: reintentar no sirve (falla de inmediato con instrucciones). */
+export class ExaSinCuota extends Error {}
 
 export interface Resultado {
   url: string;
@@ -46,6 +62,7 @@ export async function buscarExa(consulta: string, n = 8, timeoutMs = 30000): Pro
   for (let i = 0; ; i++) {
     try { return await turno(() => buscarExaUnaVez(consulta, n, timeoutMs)); }
     catch (e) {
+      if (e instanceof ExaSinCuota) throw e;
       const reintentable = /HTTP (429|5\d\d)|fetch failed|timeout|aborted/i.test((e as Error).message);
       if (!reintentable || i >= REINTENTOS - 1) throw e;
       await dormir(1000 * 2 ** i + Math.random() * 500); // 1 s, 2 s, 4 s, 8 s (+ jitter)
@@ -54,14 +71,17 @@ export async function buscarExa(consulta: string, n = 8, timeoutMs = 30000): Pro
 }
 
 async function buscarExaUnaVez(consulta: string, n: number, timeoutMs: number): Promise<Resultado[]> {
+  const clave = exaKey();
   const res = await fetch(EXA_MCP, {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(clave ? { authorization: `Bearer ${clave}` } : {}) },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "web_search_exa", arguments: { query: consulta, numResults: n } } }),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`Exa HTTP ${res.status}`);
   const crudo = await res.text();
+  if (/free MCP rate limit/i.test(crudo))
+    throw new ExaSinCuota("Exa: se agotó la cuota gratuita sin cuenta. Crea una clave gratis en https://dashboard.exa.ai/api-keys y guárdala con: security add-generic-password -U -a \"$USER\" -s exa -w");
+  if (!res.ok) throw new Error(`Exa HTTP ${res.status}`);
   const json = crudo.includes("data: ") ? crudo.split("\n").filter((l) => l.startsWith("data: ")).map((l) => l.slice(6)).join("") : crudo;
   const d = JSON.parse(json);
   if (d.error) throw new Error(`Exa: ${d.error.message ?? JSON.stringify(d.error)}`);
@@ -71,9 +91,10 @@ async function buscarExaUnaVez(consulta: string, n: number, timeoutMs: number): 
 }
 
 /** Ejecuta varias consultas y deduplica por URL canónica (conserva la primera aparición). */
-export async function buscarVarias(consultas: string[], n = 8): Promise<{ resultados: Resultado[]; errores: string[] }> {
+export async function buscarVarias(consultas: string[], n = 8): Promise<{ resultados: Resultado[]; errores: string[]; sinCuota?: ExaSinCuota }> {
   const errores: string[] = [];
-  const listas = await Promise.all(consultas.map((q) => buscarExa(q, n).catch((e) => { errores.push(`${q}: ${(e as Error).message}`); return [] as Resultado[]; })));
+  let sinCuota: ExaSinCuota | undefined;
+  const listas = await Promise.all(consultas.map((q) => buscarExa(q, n).catch((e) => { if (e instanceof ExaSinCuota) sinCuota = e; errores.push(`${q}: ${(e as Error).message}`); return [] as Resultado[]; })));
   const vistos = new Set<string>();
   const resultados: Resultado[] = [];
   for (const r of listas.flat()) {
@@ -83,5 +104,5 @@ export async function buscarVarias(consultas: string[], n = 8): Promise<{ result
     vistos.add(k);
     resultados.push(r);
   }
-  return { resultados, errores };
+  return { resultados, errores, sinCuota };
 }

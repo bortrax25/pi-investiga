@@ -9,6 +9,11 @@ import { RAIZ, ultimoJSON, errorDeProveedor, type Motor, type Respuesta, type Us
 
 const SERVIDOR_MCP = join(RAIZ, "src/sim/servidor-mcp.ts");
 const fallar = (rol: string, m: string, u?: Uso) => Object.assign(errorDeProveedor(rol, m), { _uso: u });
+const PLAZO_MS = 15 * 60_000;
+/** Plazo duro: pase lo que pase con el proceso, la promesa se resuelve (no hay esperas infinitas). */
+function conPlazo(p: import("node:child_process").ChildProcess, rol: string, rej: (e: unknown) => void) {
+  return setTimeout(() => { try { p.kill("SIGKILL"); } catch {} rej(fallar(rol, `sin respuesta tras ${PLAZO_MS / 60000} min (proceso ${p.pid})`)); }, PLAZO_MS);
+}
 
 export const motorClaude: Motor = (rol, opts, { dir }) => {
   const mcp = JSON.stringify({ mcpServers: { evidencia: { type: "stdio", command: "node", args: [SERVIDOR_MCP], env: { ROL: rol, INVESTIGACION_DIR: dir } } } });
@@ -23,7 +28,8 @@ export const motorClaude: Motor = (rol, opts, { dir }) => {
     const p = spawn("claude", a, { cwd: dir, stdio: ["ignore", "pipe", "pipe"] });
     let out = "", err = "";
     p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d));
-    const to = setTimeout(() => p.kill("SIGTERM"), 15 * 60_000);
+    const to = conPlazo(p, rol, rej);
+    p.on("error", (e) => { clearTimeout(to); rej(fallar(rol, `no se pudo lanzar claude: ${e.message}`)); });
     p.on("close", (code) => {
       clearTimeout(to);
       let d: any;
@@ -58,7 +64,10 @@ export const motorAgy: Motor = (rol, opts, { dir }) => {
     const p = spawn("agy", a, { cwd: trabajo, stdio: ["ignore", "pipe", "pipe"] });
     let out = "", err = "";
     p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d));
+    const to = conPlazo(p, rol, rej);
+    p.on("error", (e) => { clearTimeout(to); rej(fallar(rol, `no se pudo lanzar agy: ${e.message}`)); });
     p.on("close", (code) => {
+      clearTimeout(to);
       let d: any;
       try { d = JSON.parse(out.slice(out.indexOf("{"))); } catch { return rej(fallar(rol, (err || out).trim().slice(0, 300) || `salida vacía (code ${code})`)); }
       const us = d.usage ?? {};
@@ -80,9 +89,14 @@ export const motorPiCli: Motor = (rol, opts, { dir }) => {
   return new Promise<Respuesta>((res, rej) => {
     const p = spawn("pi", a, { cwd: dir, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, ROL: rol, INVESTIGACION_DIR: dir } });
     let out = "", err = "";
+    const dbg = (m: string) => { if (process.env.PI_INVESTIGA_DEBUG) console.error(`[motorPiCli ${rol} pid=${p.pid} ${((Date.now() - t) / 1000).toFixed(1)}s] ${m}`); };
+    dbg("spawn");
     p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d));
-    const to = setTimeout(() => p.kill("SIGTERM"), 15 * 60_000);
+    const to = conPlazo(p, rol, rej);
+    p.on("error", (e) => { dbg(`error ${e.message}`); clearTimeout(to); rej(fallar(rol, `no se pudo lanzar pi: ${e.message}`)); });
+    p.on("exit", (c, sg) => dbg(`exit ${c} ${sg ?? ""} out=${out.length}B`));
     p.on("close", (code) => {
+      dbg(`close ${code}`);
       clearTimeout(to);
       const r = resumirMensajes(out.split("\n").map((l) => { try { return JSON.parse(l); } catch { return null; } })
         .filter((e) => e?.type === "message_end" && e.message?.role === "assistant").map((e) => e.message), rol, opts.modelo, t);
