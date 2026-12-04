@@ -129,6 +129,36 @@
       "validado_por_usuario": true,
       "triador_dijo": "dudosa",
       "origen": "2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f"
+    },
+    {
+      "perfil": "derecho-pe",
+      "url": "https://sidciudadano.sunarp.gob.pe/sid/informa.htm?method=goConstEmp",
+      "veredicto": "descartada",
+      "porque": "Página oficial de SUNARP pero mal presentada (título solo 'SUNARP', sin descripción): ser entidad oficial no basta si la forma no cumple. (motivo inferido)",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f",
+      "motivo_inferido": true
+    },
+    {
+      "perfil": "derecho-pe",
+      "url": "https://www.sunarp.gob.pe/PRENSA/inicio/post/2018/08/03/constituye-tu-empresa-en-seis-pasos",
+      "veredicto": "descartada",
+      "porque": "Nota de prensa divulgativa de 2018 de SUNARP: no es la norma ni una fuente de calidad para requisitos legales. (motivo inferido)",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f",
+      "motivo_inferido": true
+    },
+    {
+      "perfil": "derecho-pe",
+      "url": "https://www.sunarp.gob.pe/PRENSA/inicio/post/2018/09/19/conoce-cuales-son-los-beneficios-de-constituir-tu-empresa",
+      "veredicto": "descartada",
+      "porque": "Nota divulgativa de SUNARP con descripción dañada: forma pobre y no es fuente normativa. (motivo inferido)",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f",
+      "motivo_inferido": true
     }
   ]
 }
