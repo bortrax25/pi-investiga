@@ -171,3 +171,10 @@ test("secciones intercaladas y validación académica determinista", () => {
   assert.equal(nivelAcademico("https://blog.ejemplo.com/x").nivel, null);
   assert.equal(nivelAcademico("https://x.com/a", {}, "Disponible en doi: 10.1016/j.jeconom.2020.01.002.").doi, "10.1016/j.jeconom.2020.01.002");
 });
+import { urlCanonica } from "../src/evidencia/db.ts";
+test("arXiv: abs, html, pdf, ar5iv y versiones son la misma fuente", () => {
+  const a = "https://arxiv.org/abs/2205.14135";
+  for (const u of ["https://arxiv.org/html/2205.14135v2", "https://arxiv.org/pdf/2205.14135", "https://arxiv.org/pdf/2205.14135v3.pdf", "https://ar5iv.labs.arxiv.org/html/2205.14135", "https://www.arxiv.org/abs/2205.14135v1"])
+    assert.equal(urlCanonica(u), a, u);
+  assert.equal(urlCanonica("https://arxiv.org/abs/hep-th/9901001v2"), "https://arxiv.org/abs/hep-th/9901001");
+});

@@ -1,0 +1,33 @@
+[   0s] investigación 2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76 · tecnico · rapida · director=opencode-go/kimi-k3.1-pro operarios=opencode-go/deepseek-v4.1-flash
+[   6s] brief: Identificar las técnicas principales para mejorar la eficiencia computacional y de memoria del mecan
+[  26s] plan: 4 subpreguntas
+[  26s] ronda 1: búsqueda en 4 subpreguntas
+[  72s]   búsqueda Q1: 3 consultas fallaron (searxng «site:arxiv.org Efficient Transformers survey sparse low rank kernel lin)
+[  76s]   búsqueda Q2: 3 consultas fallaron (searxng «site:arxiv.org FlashAttention-2 Faster Attention Better Parallelism Wor)
+[  78s]   búsqueda Q3: 3 consultas fallaron (searxng «site:arxiv.org GQA Training Generalized Multi-Query Transformer Models )
+[  81s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  82s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  83s]   búsqueda Q4: 3 consultas fallaron (searxng «Efficient Transformers A Survey Tay Dehghani Bahri Metzler arxiv»: fetc)
+[  86s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  86s]   buscador Q2: 34 resultados → 12 candidatas
+[  89s]   buscador: salida inválida (no cumple el esquema candidatas: / must NOT have additional properties; / must NOT have additional properties), reintento 2
+[  92s]   buscador: salida inválida (no cumple el esquema candidatas: / must NOT have additional properties; / must NOT have additional properties), reintento 1
+[  93s]   buscador Q3: 36 resultados → 12 candidatas
+[  98s]   buscador Q1: 33 resultados → 12 candidatas
+[ 101s]   buscador Q4: 36 resultados → 12 candidatas
+[ 109s] descarga: 20/20 ok (2 vía Exa Contents)
+[ 128s] triaje: 12 relevantes, 7 dudosas, 1 descartadas
+[ 128s] lectura: 7 dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)
+[ 148s]   lector S1,S2: 8 afirmaciones aceptadas, 1 rechazada (reintentada y aceptada); fuentes sin datos útiles: ninguna.
+[ 160s]   lector S3,S4: He leído ambas fuentes completas (abstracts íntegros, sin ventanas adicionales) y registrado sus dat
+[ 171s]   lector S13,S14: 8 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S13 y S14 solo exponen su
+[ 180s]   lector S6,S7: He registrado 16 afirmaciones (8 de S6, 9 de S7… en total 16 aceptadas), 0 rechazadas; fuentes sin d
+[ 183s]   lector S8,S10: 11 afirmaciones aceptadas, 2 rechazadas (ambas reintentadas con éxito después); fuentes sin datos út
+[ 233s]   lector S16,S17: **15 afirmaciones aceptadas, 2 rechazadas** (ambas reintentadas con fragmento literal corregido y ac
+[ 300s] cotejador: +5 contradicciones
+[ 358s] redactor v1: informe v1 guardado, 134 citas.
+[ 458s] verificador: 65 citas; no_respalda=1 parcial=11
+[ 525s] redactor v2: informe v2 guardado, 133 citas.
+[ 715s] verificador: 65 citas; no_respalda=0 parcial=2
+[ 871s] revisor en frío: con_observaciones (5 hallazgos)
+[ 871s] ENTREGADA en 14.5 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76/informe.md

@@ -9,6 +9,8 @@
 - **Nombre y logo**: institución, revista o sitio identificable, con identidad visual propia.
 - Baja calidad: título genérico o "clickbait", sin descripción, sitio anónimo, plantilla de granja de contenido, exceso de publicidad.
 
+**Mínimo de forma (calibración 1, 2026-12-04):** la página debe mostrar un **título legible del trabajo**. Un PDF cuyo título es el nombre del archivo (`zhang23r.pdf`) o un adjunto sin título (`attachment?id=…`) se descarta aunque sea académico. Si el título es legible y es la fuente primaria de la técnica o del dato, entra aunque le falten descripción o nombre de sitio (p. ej. la versión HTML de un paper de arXiv).
+
 ## 2. Fondo
 - Trae el dato concreto que pide la subpregunta (cifra con unidad y periodo, norma con artículo, versión con fecha).
 - Mantiene la calidad de principio a fin: si la presentación promete y el contenido no cumple, no pasa.

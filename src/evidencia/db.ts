@@ -55,8 +55,14 @@ create trigger if not exists afirmacion_ai after insert on afirmacion begin
 
 export const ahora = () => new Date().toISOString();
 
+/** Variantes del mismo paper de arXiv (abs, html, pdf, ar5iv, con o sin versión) → una sola URL. */
+const ARXIV = /^(?:www\.|export\.)?(?:arxiv\.org|ar5iv\.labs\.arxiv\.org|ar5iv\.org)$/;
 export function urlCanonica(url: string): string {
   const u = new URL(url);
+  if (ARXIV.test(u.hostname.toLowerCase())) {
+    const id = /\/(?:abs|html|pdf)\/([a-z-]+\/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?/i.exec(u.pathname)?.[1];
+    if (id) return `https://arxiv.org/abs/${id}`;
+  }
   u.hash = "";
   for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid|gclid|ref$)/.test(k)) u.searchParams.delete(k);
   u.hostname = u.hostname.toLowerCase().replace(/^www\./, "");

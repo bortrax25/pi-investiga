@@ -28,6 +28,58 @@
       "veredicto": "descartada",
       "porque": "Ficha/listado de publicaciones sin el contenido del informe.",
       "validado_por_usuario": false
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://arxiv.org/html/2405.04434",
+      "veredicto": "relevante",
+      "porque": "Fuente primaria de la técnica (paper original de DeepSeek-V2) con título legible: entra aunque la versión HTML no traiga descripción ni nombre de sitio.",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76"
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://proceedings.mlr.press/v202/zhang23r/zhang23r.pdf",
+      "veredicto": "descartada",
+      "porque": "PDF crudo cuyo título es el nombre del archivo (zhang23r.pdf), sin descripción: la forma no cumple aunque sea académico (ICML).",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76"
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://openreview.net/notes/edits/attachment?id=q5JR13aVzu&name=pdf",
+      "veredicto": "descartada",
+      "porque": "Adjunto de OpenReview sin título legible ni descripción ni autores: la forma no cumple aunque sea académico.",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76"
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://openreview.net/notes/edits/attachment?id=5SjpCYpdKK&name=pdf",
+      "veredicto": "descartada",
+      "porque": "Adjunto anónimo de OpenReview sin título legible ni descripción: la forma no cumple aunque sea académico.",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-tecnicas-existen-para-hacer-mas-efic-2d8c76"
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://doi.org/10.1145/3530811",
+      "veredicto": "relevante",
+      "porque": "Revisión en ACM Computing Surveys: título específico, autores, DOI, revisada por pares; responde con taxonomía completa.",
+      "validado_por_usuario": true,
+      "origen": "calibración 1 (confirmada)"
+    },
+    {
+      "perfil": "tecnico",
+      "url": "https://arxiv.org/abs/2006.04768",
+      "veredicto": "relevante",
+      "porque": "Ficha arXiv del paper original: título específico, resumen claro, autores y fecha; fuente primaria de la técnica.",
+      "validado_por_usuario": true,
+      "origen": "calibración 1 (confirmada)"
     }
   ]
 }
