@@ -1,0 +1,22 @@
+[   0s] investigación 2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f · derecho-pe · rapida · director=opencode-go/kimi-k3.1-pro operarios=opencode-go/deepseek-v4.1-flash
+[  11s] brief: Identificar y sintetizar los requisitos legales vigentes en Perú para constituir una Sociedad Anónim
+[  26s] plan: 4 subpreguntas
+[  26s] ronda 1: búsqueda en 4 subpreguntas
+[  73s]   buscador Q3: 28 resultados → 12 candidatas
+[  80s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  90s]   buscador Q2: 35 resultados → 9 candidatas
+[  91s]   buscador Q1: 34 resultados → 11 candidatas
+[  92s]   buscador Q4: 36 resultados → 12 candidatas
+[ 100s] descarga: 20/20 ok (6 vía Exa Contents)
+[ 120s] triaje: 7 relevantes, 4 dudosas, 4 descartadas
+[ 120s] lectura: 1 dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)
+[ 141s]   lector S5,S7: 7 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S7 (solo metadatos de descarga del
+[ 158s]   lector S13,S8: **11 afirmaciones aceptadas, 0 rechazadas.**
+[ 175s]   lector S9,S15: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S15 solo aporta datos sob
+[ 177s]   lector S1,S4: He leído ambas fuentes (S1 completa; S4 en tres ventanas, pero su texto alcanza solo hasta el artícu
+[ 191s]   lector S10,S12: **15 afirmaciones aceptadas, 2 rechazadas; fuentes sin datos útiles: ninguna.**
+[ 219s] cotejador: +2 contradicciones
+[ 289s] redactor v1: informe v1 guardado, 117 citas
+[ 423s] verificador: 52 citas; no_respalda=0 parcial=2
+[ 559s] revisor en frío: con_observaciones (4 hallazgos)
+[ 559s] ENTREGADA en 9.3 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f/informe.md

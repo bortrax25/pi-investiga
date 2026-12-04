@@ -1,0 +1,26 @@
+[   0s] investigación 2026-12-04-cuales-son-las-herramientas-que-usan-los-636802 · tecnico · rapida · director=opencode-go/kimi-k3.1-pro operarios=opencode-go/deepseek-v4.1-flash
+[  10s]   normalizador: salida inválida (no cumple el esquema brief: / must have required property 'objetivo'; / must have required property 'alcance'; / must ha), reintento 1
+[  14s] brief: Identificar las herramientas y plataformas que utilizan los investigadores profesionales que trabaja
+[  30s] plan: 4 subpreguntas
+[  30s] ronda 1: búsqueda en 4 subpreguntas
+[  86s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  95s]   buscador Q2: 36 resultados → 12 candidatas
+[  96s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 104s]   buscador Q3: 36 resultados → 12 candidatas
+[ 114s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 120s]   buscador Q1: 36 resultados → 12 candidatas
+[ 126s]   buscador Q4: 36 resultados → 12 candidatas
+[ 149s] descarga: 17/20 ok (5 vía Exa Contents)
+[ 174s] triaje: 12 relevantes, 3 dudosas, 2 descartadas
+[ 174s] lectura: 3 dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)
+[ 189s]   lector S1,S3: 6 afirmaciones aceptadas, 1 rechazada (marcada como duplicada por usar el mismo fragmento para una s
+[ 212s]   lector S8,S11: 14 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 215s]   lector S6,S7: 16 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S6 y S7 aportaron datos 
+[ 223s]   lector S4,S5: He registrado las afirmaciones útiles de ambas fuentes.
+[ 227s]   lector S13,S14: 12 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 254s]   lector S15,S16: 13 afirmaciones aceptadas, 1 rechazada (reenviada y aceptada como A73); fuentes sin datos útiles: ni
+[ 313s] cotejador: +1 contradicciones
+[ 426s] redactor v1: informe v1 guardado, 193 citas (69 afirmaciones distintas).
+[ 572s] verificador: 69 citas; no_respalda=0 parcial=1
+[ 718s] revisor en frío: con_observaciones (4 hallazgos)
+[ 718s] ENTREGADA en 12.0 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-04-cuales-son-las-herramientas-que-usan-los-636802/informe.md

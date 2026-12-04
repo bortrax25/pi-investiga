@@ -7,7 +7,7 @@ El método del usuario, en este orden:
 
 Veredictos:
 - **relevante**: buena forma y buen fondo para alguna subpregunta (o académica revisada por pares que responde).
-- **dudosa**: el fondo podría servir pero la forma es pobre, o la muestra no alcanza para saberlo.
+- **dudosa**: SOLO cuando la muestra no permite ver si responde. Si se ve que el fondo no responde directamente la pregunta, es descartada (el usuario no lee "por si acaso").
 - **descartada**: no responde ninguna subpregunta, o la forma delata baja calidad y el fondo no la compensa.
 
 motivo: UNA línea concreta que mencione forma y fondo (p. ej. "título y descripción cuidados de revista IEEE; trae la cifra pedida"). criterios: etiquetas cortas ("forma alta", "sin descripción", "revisado por pares", "dato oficial"…).

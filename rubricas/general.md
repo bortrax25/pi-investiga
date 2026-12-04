@@ -15,6 +15,8 @@
 - Trae el dato concreto que pide la subpregunta (cifra con unidad y periodo, norma con artículo, versión con fecha).
 - Mantiene la calidad de principio a fin: si la presentación promete y el contenido no cumple, no pasa.
 
+**Fondo estricto (calibración 3, 2026-12-04):** si el contenido se ve y **no responde directamente** la pregunta, se descarta; no queda como dudosa "por si acaso". Ni una forma impecable, ni el prestigio de la institución (OCDE), ni ser revisado por pares compensan un fondo que no responde. "Dudosa" es solo para cuando la muestra no permite ver si responde. Un tutorial o curso sobre una herramienta no es evidencia de su uso.
+
 ## 3. Validación académica (cotejo)
 - **Prioridad máxima**: revisado por pares en editoriales o congresos reconocidos mundialmente (IAS – Institute for Advanced Study, ACM, IEEE, Springer, Elsevier, Wiley, Nature, Science, Taylor & Francis, SAGE, Cambridge, Oxford, JSTOR…).
 - **Alta**: preprints y working papers reconocidos (arXiv, SSRN, NBER) y universidades.
