@@ -132,7 +132,7 @@
         {
           "id": "diez-anos",
           "descripcion": "Diez años",
-          "patron": "(diez|10)\\s+años"
+          "patron": "(diez|10)[\\s()0-9]{0,8}años"
         },
         {
           "id": "art-2001",
@@ -157,7 +157,7 @@
         {
           "id": "tres-meses",
           "descripcion": "Tres meses como regla general",
-          "patron": "(tres|3)\\s+meses"
+          "patron": "(tres|3)[\\s()0-9]{0,8}meses"
         },
         {
           "id": "ampliacion",
@@ -207,7 +207,7 @@
         {
           "id": "treinta-dias",
           "descripcion": "Treinta días hábiles",
-          "patron": "(treinta|30)\\s+d[ií]as\\s+h[aá]biles"
+          "patron": "(treinta|30)[\\s()0-9]{0,8}d[ií]as\\s+h[aá]biles"
         },
         {
           "id": "ley-27444",
@@ -235,7 +235,7 @@
         {
           "id": "20-aportes",
           "descripcion": "20 años de aportes",
-          "patron": "(veinte|20)\\s+años\\s+de\\s+aport"
+          "patron": "(veinte|20)[\\s()0-9]{0,8}años\\s+de\\s+aport"
         },
         {
           "id": "dl-19990",

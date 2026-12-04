@@ -109,7 +109,7 @@ export async function contenidoExa(url: string, maxCaracteres = 60000): Promise<
 }
 
 // ---------------------------------------------------------------- SearXNG
-const turnoSearx = limitador(3, 300);
+const turnoSearx = limitador(2, 400); // el servidor de SearXNG en el PC se satura con más (motores en timeout)
 export function parsearSearxng(d: any, consulta: string): Resultado[] {
   return (d?.results ?? []).filter((r: any) => /^https?:\/\//.test(r.url ?? "")).map((r: any) => ({
     url: r.url, titulo: String(r.title ?? r.url), fecha: r.publishedDate ? String(r.publishedDate).slice(0, 10) : null,

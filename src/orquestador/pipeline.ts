@@ -292,7 +292,9 @@ export async function investigar(cfg: Config): Promise<Resultado> {
   async function revisionEnFrio() {
     const md = readFileSync(join(DIR, "informe.md"), "utf8").split(/\n## Fuentes\n/)[0];
     const ids = [...new Set([...md.matchAll(/\[S(\d+)\]/g)].map((m) => Number(m[1])))];
-    const fragmentos = ids.map((sid) => ({ fuente: `S${sid}`, fragmentos: (ev.db.prepare("select fragmento_exacto from afirmacion where fuente_id = ? limit 12").all(sid) as any[]).map((r) => r.fragmento_exacto.slice(0, 400)) }));
+    // Todos los fragmentos de cada fuente citada (hasta 40): con solo 12 el revisor marcaba como "no respaldadas"
+    // frases cuyo fragmento real había quedado fuera de la muestra (falsos positivos en base-v5).
+    const fragmentos = ids.map((sid) => ({ fuente: `S${sid}`, fragmentos: (ev.db.prepare("select fragmento_exacto from afirmacion where fuente_id = ? order by id limit 40").all(sid) as any[]).map((r) => r.fragmento_exacto.slice(0, 600)) }));
     try {
       const r = await estructurado<{ veredicto: string; hallazgos: { tipo: string; gravedad: string; frase: string; problema: string }[]; resumen: string }>("revisor", leerAgente("revisor"),
         `<informe>\n${md}\n</informe>\nFragmentos literales por fuente citada:\n${dato(fragmentos)}`, "revision_fria");

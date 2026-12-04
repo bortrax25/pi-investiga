@@ -356,6 +356,7 @@ Plan (Director) → BUSQUEDA (SearXNG → Exa) → buscador puntúa por índice 
 | Pieza | Dónde | Notas |
 |---|---|---|
 | Buscadores intercambiables | `src/web/buscar.ts` | Cadena por consulta: `PI_INVESTIGA_BUSCADORES` (por defecto `searxng,exa`). SearXNG en el PC (`C:\Users\Admin\searxng`, tarea programada "SearXNG", solo localhost) vía `scripts/tunel-searxng.sh`; si no responde, Exa |
+| Motores de SearXNG | `C:\Users\Admin\searxng-config\settings.yml` | Google CSE y DuckDuckGo se suspenden con volumen (pasó en la evaluación: ~600 consultas en 2 h); activados además Bing, Brave, Startpage, Mojeek, Qwant y Yahoo; tiempo por motor 6 s. Cliente: 2 consultas simultáneas |
 | Exa Contents | `contenidoExa()` | Respaldo cuando la descarga directa falla (~$1 por 1.000 páginas). Solo con clave propia |
 | Anti-bots | `descargar.ts` | Se reconoce (Imperva, Cloudflare, CAPTCHA) y se informa; **no se evade**. Ej.: bcrp.gob.pe → API estadística oficial |
 | BCRPData | `src/datos/bcrp.ts` | Perfil `finanzas` (o `PI_INVESTIGA_BCRP=1`): series oficiales verificadas (IPC, tasa de referencia, PBI, tipo de cambio, RIN, expectativas, cobre) elegidas por palabras clave de cada subpregunta y guardadas como fuentes citables, una línea por periodo |

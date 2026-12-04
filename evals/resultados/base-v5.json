@@ -4,18 +4,98 @@
   "modOperario": "opencode-go/deepseek-v4.1-flash",
   "profundidad": "estandar",
   "agregados": {
-    "preguntas": 6,
-    "citas_respaldadas": 0.9635848285344091,
-    "cobertura_2_fuentes": 1,
+    "preguntas": 15,
+    "citas_respaldadas": 0.9719582557364674,
+    "cobertura_2_fuentes": 0.9897959183673469,
     "contradicciones_conocidas": 1,
-    "hechos_clave": 0.7272727272727273,
-    "sin_intervencion": 0.8333333333333334,
+    "hechos_clave": 0.875,
+    "sin_intervencion": 0.9333333333333333,
     "fuente_primaria": 1,
     "cifras_sin_cita": 0,
-    "usd_total": 2.505506254,
-    "minutos_medios": 24.51368333333333
+    "usd_total": 7.635741641999999,
+    "minutos_medios": 25.91475666666667
   },
   "filas": [
+    {
+      "id": "der-1",
+      "perfil": "derecho-pe",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 41.751416666666664,
+      "hechos": [
+        {
+          "id": "diez-anos",
+          "ok": true
+        },
+        {
+          "id": "art-2001",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.861816082,
+      "metricas": {
+        "investigacion": "2026-12-04-cual-es-el-plazo-de-prescripcion-de-la-a-38b0dd",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 0.8571428571428571,
+        "candidatas": 80,
+        "descargas_ok": 68,
+        "descargas_fallidas": 1,
+        "errores_descarga": [
+          {
+            "error": "HTTP 503",
+            "n": 1
+          }
+        ],
+        "fuentes": 56,
+        "afirmaciones": 276,
+        "rechazadas_por_fragmento": 31,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 7,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 7,
+          "respalda": 191
+        },
+        "citas_respaldadas": 0.9646464646464646,
+        "informe_final": true,
+        "citas_S_en_informe": 312,
+        "fuentes_citadas": 39,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "lpderecho.pe",
+          "diariooficial.elperuano.pe",
+          "andrescusi.files.wordpress.com",
+          "misderechos.pe",
+          "revistas.pucp.edu.pe",
+          "dialnet.unirioja.es",
+          "micodigo.pe",
+          "sat.gob.pe",
+          "paularroyo.com",
+          "revistas.up.edu.pe",
+          "www2.congreso.gob.pe",
+          "normaslegalesonline.pe",
+          "deleyes.pe",
+          "conceptosjuridicos.com",
+          "blog.pucp.edu.pe",
+          "doi.org",
+          "repositorio.pucp.edu.pe",
+          "valverdelegalgroup.com",
+          "institutopacifico.pe",
+          "justiciatv.pj.gob.pe",
+          "revista.enap.edu.pe",
+          "tc.gob.pe",
+          "leyes.congreso.gob.pe"
+        ]
+      }
+    },
     {
       "id": "der-2",
       "perfil": "derecho-pe",
@@ -39,6 +119,207 @@
       "contradicciones": [],
       "dominio_primario": false,
       "usd": 0.33158422200000004
+    },
+    {
+      "id": "der-3",
+      "perfil": "derecho-pe",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 36.317566666666664,
+      "hechos": [
+        {
+          "id": "mayo-noviembre",
+          "ok": true
+        },
+        {
+          "id": "dia-15",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.6200673200000001,
+      "metricas": {
+        "investigacion": "2026-12-04-cuando-deben-los-empleadores-en-peru-dep-7e1478",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 58,
+        "descargas_ok": 48,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 36,
+        "afirmaciones": 198,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 7,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 3,
+          "respalda": 145
+        },
+        "citas_respaldadas": 0.9797297297297297,
+        "informe_final": true,
+        "citas_S_en_informe": 118,
+        "fuentes_citadas": 31,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "cdn.www.gob.pe",
+          "diariooficial.elperuano.pe",
+          "www2.congreso.gob.pe",
+          "tvperu.gob.pe",
+          "gob.pe",
+          "efbabogados.com",
+          "paularroyo.com",
+          "ey.com",
+          "nivo.pe",
+          "lynchlaboral.pe",
+          "lpderecho.pe",
+          "executivas.mypes.pe",
+          "busquedas.elperuano.pe",
+          "infobae.com"
+        ]
+      }
+    },
+    {
+      "id": "der-4",
+      "perfil": "derecho-pe",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 32.57523333333334,
+      "hechos": [
+        {
+          "id": "treinta-dias",
+          "ok": true
+        },
+        {
+          "id": "ley-27444",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.6568737860000001,
+      "metricas": {
+        "investigacion": "2026-12-04-cual-es-el-plazo-maximo-para-que-una-ent-2d7719",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 62,
+        "descargas_ok": 56,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 30,
+        "afirmaciones": 165,
+        "rechazadas_por_fragmento": 0,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 8,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 5,
+          "respalda": 110
+        },
+        "citas_respaldadas": 0.9565217391304348,
+        "informe_final": true,
+        "citas_S_en_informe": 135,
+        "fuentes_citadas": 19,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "diariooficial.elperuano.pe",
+          "cdn.www.gob.pe",
+          "presidencia.gob.pe",
+          "www2.congreso.gob.pe",
+          "sat.gob.pe",
+          "gob.pe",
+          "spijweb.minjus.gob.pe",
+          "misderechos.pe",
+          "jurispol.pe",
+          "lpderecho.pe",
+          "busquedas.elperuano.pe",
+          "doc.contraloria.gob.pe",
+          "leyes.congreso.gob.pe",
+          "defensoria.gob.pe",
+          "tc.gob.pe"
+        ]
+      }
+    },
+    {
+      "id": "der-5",
+      "perfil": "derecho-pe",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 34.025416666666665,
+      "hechos": [
+        {
+          "id": "65-anos",
+          "ok": true
+        },
+        {
+          "id": "20-aportes",
+          "ok": true
+        },
+        {
+          "id": "dl-19990",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.769426578,
+      "metricas": {
+        "investigacion": "2026-12-04-cuales-son-los-requisitos-de-edad-y-apor-bd1673",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 62,
+        "descargas_ok": 52,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 37,
+        "afirmaciones": 215,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 17,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 4,
+          "respalda": 135
+        },
+        "citas_respaldadas": 0.9712230215827338,
+        "informe_final": true,
+        "citas_S_en_informe": 254,
+        "fuentes_citadas": 32,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "www3.congreso.gob.pe",
+          "cdn.www.gob.pe",
+          "busquedas.elperuano.pe",
+          "repocdn.onp.gob.pe",
+          "diariooficial.elperuano.pe",
+          "tc.gob.pe",
+          "leyes.congreso.gob.pe",
+          "gob.pe",
+          "onp.gob.pe",
+          "estudiougaz.com",
+          "larepublica.pe",
+          "elperuano.pe"
+        ]
+      }
     },
     {
       "id": "fin-1",
@@ -349,6 +630,332 @@
           "apple.com",
           "finance.yahoo.com",
           "cnbc.com"
+        ]
+      }
+    },
+    {
+      "id": "tec-1",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 21.89055,
+      "hechos": [
+        {
+          "id": "fecha",
+          "ok": true
+        },
+        {
+          "id": "free-threaded",
+          "ok": true
+        },
+        {
+          "id": "jit",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.5051282019999999,
+      "metricas": {
+        "investigacion": "2026-12-04-cuando-salio-python-3-13-y-cuales-fueron-11f4ed",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 54,
+        "descargas_ok": 46,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 35,
+        "afirmaciones": 250,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 12,
+        "borradores": 1,
+        "verificacion": {
+          "parcial": 2,
+          "respalda": 109
+        },
+        "citas_respaldadas": 0.9819819819819819,
+        "informe_final": true,
+        "citas_S_en_informe": 142,
+        "fuentes_citadas": 26,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "python.org",
+          "peps.python.org",
+          "docs.python.org",
+          "blog.python.org",
+          "web.archive.org",
+          "github.com",
+          "lwn.net",
+          "projects.localizethedocs.org",
+          "discuss.python.org",
+          "drew.silcock.dev",
+          "andy-pearce.com",
+          "codspeed.io",
+          "fidget-spinner.github.io",
+          "realpython.com",
+          "legi.grenoble-inp.fr",
+          "devguide.python.org"
+        ]
+      }
+    },
+    {
+      "id": "tec-2",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 25.772433333333332,
+      "hechos": [
+        {
+          "id": "fecha",
+          "ok": true
+        },
+        {
+          "id": "pg_basebackup",
+          "ok": true
+        },
+        {
+          "id": "pg_combinebackup",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.582010524,
+      "metricas": {
+        "investigacion": "2026-12-04-cuando-se-publico-postgresql-17-y-como-f-0af44a",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 61,
+        "descargas_ok": 55,
+        "descargas_fallidas": 1,
+        "errores_descarga": [
+          {
+            "error": "fetch failed",
+            "n": 1
+          }
+        ],
+        "fuentes": 43,
+        "afirmaciones": 234,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 5,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 4,
+          "respalda": 188
+        },
+        "citas_respaldadas": 0.9791666666666666,
+        "informe_final": true,
+        "citas_S_en_informe": 271,
+        "fuentes_citadas": 31,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "postgresql.org",
+          "hidekazu-konishi.com",
+          "jamesainslie.dev",
+          "access.crunchydata.com",
+          "pgdash.io",
+          "mydbops.com",
+          "git.postgresql.org",
+          "jusdb.com",
+          "fluca1978.github.io",
+          "rhaas.blogspot.com",
+          "pgpedia.info",
+          "github.com",
+          "pg.center",
+          "docs.pgedge.com",
+          "hgryoo.dev",
+          "manpages.debian.org",
+          "postgrespro.com",
+          "doxygen.postgresql.org",
+          "cybertec-postgresql.com",
+          "enterprisedb.com"
+        ]
+      }
+    },
+    {
+      "id": "tec-3",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 9.804883333333333,
+      "hechos": [
+        {
+          "id": "rfc-9114",
+          "ok": true
+        },
+        {
+          "id": "quic",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.261222118,
+      "metricas": {
+        "investigacion": "2026-12-04-que-rfc-define-http-3-y-sobre-que-protoc-7eaafd",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 1,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 37,
+        "descargas_ok": 34,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 21,
+        "afirmaciones": 104,
+        "rechazadas_por_fragmento": 1,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 0,
+        "borradores": 1,
+        "verificacion": {
+          "respalda": 64
+        },
+        "citas_respaldadas": 1,
+        "informe_final": true,
+        "citas_S_en_informe": 38,
+        "fuentes_citadas": 13,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "rfc-editor.org",
+          "datatracker.ietf.org",
+          "mailarchive.ietf.org",
+          "developer.mozilla.org",
+          "en.wikipedia.org"
+        ]
+      }
+    },
+    {
+      "id": "tec-4",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 19.457283333333333,
+      "hechos": [
+        {
+          "id": "3.45",
+          "ok": true
+        },
+        {
+          "id": "binario",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.39650814599999995,
+      "metricas": {
+        "investigacion": "2026-12-04-en-que-version-de-sqlite-se-introdujo-js-9e6ca4",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 1,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 36,
+        "descargas_ok": 34,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 17,
+        "afirmaciones": 106,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 8,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 3,
+          "respalda": 80
+        },
+        "citas_respaldadas": 0.963855421686747,
+        "informe_final": true,
+        "citas_S_en_informe": 123,
+        "fuentes_citadas": 15,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "sqlite.org",
+          "github.com",
+          "phoronix.com",
+          "fluentdb.ai",
+          "jamesainslie.dev",
+          "datahacks.dev",
+          "fedoramagazine.org",
+          "mysmartcopilot.com"
+        ]
+      }
+    },
+    {
+      "id": "tec-5",
+      "perfil": "tecnico",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 20.04446666666667,
+      "hechos": [
+        {
+          "id": "stage-3",
+          "ok": true
+        },
+        {
+          "id": "experimental",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.477182632,
+      "metricas": {
+        "investigacion": "2026-12-04-que-cambio-en-el-soporte-de-decoradores--6f7b31",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 1,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 48,
+        "descargas_ok": 41,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 21,
+        "afirmaciones": 158,
+        "rechazadas_por_fragmento": 4,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 7,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 1,
+          "respalda": 130
+        },
+        "citas_respaldadas": 0.9923664122137404,
+        "informe_final": true,
+        "citas_S_en_informe": 158,
+        "fuentes_citadas": 19,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "devblogs.microsoft.com",
+          "typescriptlang.org",
+          "github.com",
+          "infoq.cn",
+          "infoq.com"
         ]
       }
     }
