@@ -53,3 +53,19 @@ export function nivelAcademico(url: string, meta: { doi?: string | null; revista
 
 /** Autoridad mínima (1–5) que garantiza la validación académica, para ordenar qué se descarga primero. */
 export const autoridadAcademica = (n: NivelAcademico) => (n === "revisado_por_pares" ? 5 : n === "preprint" || n === "institucional" ? 4 : 0);
+
+// ---------------------------------------------------------------------------------------------------------
+// Fuentes oficiales con EXCEPCIÓN a la regla del título legible (calibración 2, decisión del usuario 2026-12-04):
+// "SPIJ: Sistema Peruano de Información Jurídica… recurso del Estado peruano… En temas de derecho ahí es el
+// lugar donde habita todo tipo de norma peruana." Sus PDF suelen titularse con el nombre del archivo.
+export interface SenalOficial { fuente: string; excepcionForma: boolean; descripcion: string }
+const OFICIALES: [RegExp, SenalOficial][] = [
+  [/(^|\.)spij(web)?\.minjus\.gob\.pe$/, { fuente: "SPIJ — Sistema Peruano de Información Jurídica (MINJUS)", excepcionForma: true,
+    descripcion: "Repositorio oficial del Estado peruano con todo tipo de norma peruana (sistematización y difusión de las normas)" }],
+];
+export function senalOficial(url: string): SenalOficial | null {
+  let host = "";
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return null; }
+  for (const [re, s] of OFICIALES) if (re.test(host)) return s;
+  return null;
+}

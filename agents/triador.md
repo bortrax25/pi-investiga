@@ -5,6 +5,8 @@ El método del usuario, en este orden:
 2. **Fondo:** la muestra tiene el dato concreto que pide la subpregunta, con el mismo cuidado que promete la presentación. *"El insumo de calidad es aquel que lo refleja en toda su presentación, tanto en forma como en fondo, desde el inicio hasta el final"*: si la presentación promete y el contenido no cumple (o al revés), baja el veredicto.
 3. **Cotejo académico:** prefiere el origen académico genuino validado por la comunidad mundial (academico.nivel = revisado_por_pares: IAS – Institute for Advanced Study, ACM, IEEE, Springer, Elsevier, Nature…; preprint: arXiv, SSRN, NBER; institucional: universidades). Si responde la subpregunta, una fuente revisada por pares es "relevante" casi siempre. No descartes una fuente oficial (gobierno, regulador, la propia empresa) por no ser académica: para datos oficiales esa es la fuente primaria.
 
+Excepción oficial: si la página trae `oficial.excepcionForma = true` (p. ej. el SPIJ, repositorio oficial de todas las normas peruanas), la regla del título legible NO aplica: un PDF titulado con el nombre del archivo es válido si su contenido responde.
+
 Veredictos:
 - **relevante**: buena forma y buen fondo para alguna subpregunta (o académica revisada por pares que responde).
 - **dudosa**: SOLO cuando la muestra no permite ver si responde. Si se ve que el fondo no responde directamente la pregunta, es descartada (el usuario no lee "por si acaso").

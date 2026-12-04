@@ -178,3 +178,9 @@ test("arXiv: abs, html, pdf, ar5iv y versiones son la misma fuente", () => {
     assert.equal(urlCanonica(u), a, u);
   assert.equal(urlCanonica("https://arxiv.org/abs/hep-th/9901001v2"), "https://arxiv.org/abs/hep-th/9901001");
 });
+import { senalOficial } from "../src/web/academico.ts";
+test("SPIJ: fuente oficial exenta de la regla del título legible", () => {
+  assert.equal(senalOficial("https://spijweb.minjus.gob.pe/wp-content/uploads/2021/05/LEY_26887.pdf")?.excepcionForma, true);
+  assert.equal(senalOficial("https://spij.minjus.gob.pe/x")?.excepcionForma, true);
+  assert.equal(senalOficial("https://docs.peru.justia.com/federales/leyes/26887.pdf"), null);
+});

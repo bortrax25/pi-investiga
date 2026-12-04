@@ -8,7 +8,7 @@ import { descargar } from "../web/descargar.ts";
 import { buscarVarias, contenidoExa, ExaSinCuota } from "../web/buscar.ts";
 import { normalizar } from "../evidencia/normalizar.ts";
 import { seriesRelevantes, periodo, consultarSerie } from "../datos/bcrp.ts";
-import { nivelAcademico, autoridadAcademica } from "../web/academico.ts";
+import { nivelAcademico, autoridadAcademica, senalOficial } from "../web/academico.ts";
 import { validar } from "../comun/validar.ts";
 
 export const RAIZ = join(import.meta.dirname, "..", "..");
@@ -353,7 +353,9 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       log(`ronda ${ronda}: búsqueda en ${abiertas.length} subpreguntas`);
       await todas(abiertas.map((s) => sem(async () => {
         try {
-          const { resultados, errores, sinCuota } = await buscarVarias(s.consultas, 12);
+          // derecho-pe: siempre se busca también en el SPIJ (donde "habita todo tipo de norma peruana").
+          const consultas = perfil === "derecho-pe" ? [...s.consultas, `${s.texto} site:spijweb.minjus.gob.pe`] : s.consultas;
+          const { resultados, errores, sinCuota } = await buscarVarias(consultas, 12);
           if (sinCuota) throw new ProveedorNoListo(sinCuota.message);
           if (errores.length) log(`  búsqueda ${s.id}: ${errores.length} consultas fallaron (${errores[0].slice(0, 80)})`);
           if (!resultados.length) { log(`  búsqueda ${s.id}: sin resultados`); return; }
@@ -364,7 +366,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
           // Validación académica (determinista): editorial/congreso reconocido o preprint suben de prioridad.
           const r = ev.guardarCandidatas(s.id, out.elegidas.map((e) => {
             const ac = nivelAcademico(lista[e.indice].url);
-            return { url: lista[e.indice].url, titulo: lista[e.indice].titulo, relevancia: e.relevancia, autoridad: Math.max(e.autoridad, autoridadAcademica(ac.nivel)), motivo: ac.nivel ? `${e.motivo} [${ac.editorial}]` : e.motivo };
+            const of = senalOficial(lista[e.indice].url);
+            return { url: lista[e.indice].url, titulo: lista[e.indice].titulo, relevancia: e.relevancia, autoridad: of ? 5 : Math.max(e.autoridad, autoridadAcademica(ac.nivel)), motivo: of ? `${e.motivo} [${of.fuente}]` : ac.nivel ? `${e.motivo} [${ac.editorial}]` : e.motivo };
           }));
           log(`  buscador ${s.id}: ${resultados.length} resultados → ${r.guardadas} candidatas`);
         } catch (e) { if (abortar(e)) throw e; log(`  buscador ${s.id} FALLÓ: ${(e as Error).message.slice(0, 150)}`); }
@@ -448,6 +451,7 @@ export async function investigar(cfg: Config): Promise<Resultado> {
             presentacion: { titulo: fu.titulo, descripcion: pr.descripcion ?? null, sitio: pr.sitio ?? null, dominio, logo: pr.logo ?? null, autor: (ev.leerFuenteCompleta(f).autor) ?? null, fecha: fu.fecha_publicacion ?? null, idioma: pr.idioma ?? null, origen: meta.origen ?? null },
             // …y luego si tiene validación académica genuina.
             academico: meta.academico ?? nivelAcademico(fu.url),
+            oficial: senalOficial(fu.url), // p. ej. SPIJ: exento de la regla del título legible
             muestra: muestraFuente(fu.texto, terminos), // (fondo)
           };
         });

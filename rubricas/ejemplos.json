@@ -120,6 +120,15 @@
       "triador_dijo": "relevante",
       "origen": "2026-12-04-cuales-son-las-herramientas-que-usan-los-636802",
       "motivo_inferido": true
+    },
+    {
+      "perfil": "derecho-pe",
+      "url": "https://spijweb.minjus.gob.pe/wp-content/uploads/2021/05/LEY_26887.pdf",
+      "veredicto": "relevante",
+      "porque": "SPIJ (Sistema Peruano de Información Jurídica, MINJUS): recurso oficial del Estado donde habita todo tipo de norma peruana; vale aunque el PDF se titule con el nombre del archivo.",
+      "validado_por_usuario": true,
+      "triador_dijo": "dudosa",
+      "origen": "2026-12-04-que-requisitos-exige-la-ley-peruana-para-dd966f"
     }
   ]
 }
