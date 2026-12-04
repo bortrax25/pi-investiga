@@ -1,0 +1,18 @@
+[   0s] investigación 2026-12-04-cuales-son-las-herramientas-de-software--9ea55e · tecnico · estandar · director=opus operarios=opencode-go/deepseek-v4.1-flash
+[   8s] brief: Identificar y clasificar las herramientas de software que utilizan los investigadores profesionales 
+[  32s] plan: 8 subpreguntas
+[  32s] ronda 1: búsqueda en 8 subpreguntas
+[  67s]   buscador Q1: 48 resultados → 12 candidatas
+[  77s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[  84s]   buscador Q2: 47 resultados → 12 candidatas
+[  86s]   buscador Q3: 42 resultados → 12 candidatas
+[  99s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 105s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 113s]   buscador Q4: 48 resultados → 12 candidatas
+[ 116s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 122s]   buscador: salida inválida (no cumple el esquema candidatas: / must NOT have additional properties; / must NOT have additional properties), reintento 2
+[ 127s]   buscador Q6: 47 resultados → 12 candidatas
+[ 129s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 132s]   buscador Q5: 48 resultados → 12 candidatas
+[ 135s]   buscador Q8: 46 resultados → 12 candidatas
+[ 139s]   buscador Q7: 48 resultados → 12 candidatas

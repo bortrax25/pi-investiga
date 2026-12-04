@@ -16,6 +16,7 @@
     "@mozilla/readability": "0.6.0",
     "ajv": "8.20.0",
     "linkedom": "0.18.15",
+    "marked": "18.2.1",
     "unpdf": "2.2.1"
   },
   "keywords": [

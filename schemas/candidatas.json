@@ -15,7 +15,7 @@
       "maxItems": 12,
       "items": {
         "type": "object",
-        "additionalProperties": false,
+        "additionalProperties": true,
         "required": [
           "indice",
           "relevancia",
@@ -42,7 +42,8 @@
             "minLength": 3,
             "maxLength": 200
           }
-        }
+        },
+        "description": "Campos extra (p. ej. seccion o academico copiados de la lista) se toleran y se ignoran; solo se usan indice, relevancia, autoridad y motivo."
       }
     }
   }
