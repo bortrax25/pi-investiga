@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/triaje.json",
+  "title": "triaje",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "veredictos"
+  ],
+  "properties": {
+    "veredictos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fuente_id",
+          "veredicto",
+          "motivo"
+        ],
+        "properties": {
+          "fuente_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "veredicto": {
+            "type": "string",
+            "enum": [
+              "relevante",
+              "dudosa",
+              "descartada"
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "criterios": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    }
+  }
+}

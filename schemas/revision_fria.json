@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pi-investiga.local/schemas/revision_fria.json",
+  "title": "revision_fria",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "veredicto",
+    "hallazgos",
+    "resumen"
+  ],
+  "properties": {
+    "veredicto": {
+      "type": "string",
+      "enum": [
+        "sin_observaciones",
+        "con_observaciones",
+        "graves"
+      ]
+    },
+    "hallazgos": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "gravedad",
+          "frase",
+          "problema"
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "no_respaldada",
+              "sobregeneraliza",
+              "supuesto_oculto",
+              "omision",
+              "contradiccion_sin_explicar",
+              "fuente_debil"
+            ]
+          },
+          "gravedad": {
+            "type": "string",
+            "enum": [
+              "alta",
+              "media",
+              "baja"
+            ]
+          },
+          "frase": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "problema": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "resumen": {
+      "type": "string",
+      "maxLength": 600
+    }
+  }
+}

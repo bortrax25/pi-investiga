@@ -105,3 +105,34 @@ test("fallos de red/streaming se reintentan; errores de configuración no", () =
   assert.equal(esFalloDeRed("Model access is disabled"), false);
   assert.equal(esFalloDeRed("lector: sin respuesta tras 10 min (proceso 123)"), true);
 });
+import { muestraFuente } from "../src/orquestador/pipeline.ts";
+import { buscarVarias, parsearSearxng, type Buscador } from "../src/web/buscar.ts";
+test("triaje: veredictos guardados y lista de descartes auditable", () => {
+  const { e, f } = nueva();
+  e.guardarTriaje(f, "descartada", "Índice de series sin el dato", ["listado sin datos"]);
+  const c = e.guardarCandidatas("Q2", [{ url: "https://ejemplo.pe/x", relevancia: 3, autoridad: 3 }]);
+  const cid = (e.db.prepare("select id from candidata where url_canonica like '%ejemplo.pe%'").get() as any).id;
+  e.marcarCandidataFallida(cid, "HTTP 403");
+  const d = e.descartes();
+  assert.equal(c.guardadas, 1);
+  assert.deepEqual(d.map((x) => x.etapa), ["triaje", "descarga"]);
+  assert.match(d[0].motivo, /Índice de series/);
+  assert.equal(e.triajes()[0].veredicto, "descartada");
+});
+test("muestraFuente: inicio + ventana con los términos de la subpregunta", () => {
+  const texto = "intro ".repeat(400) + "relleno ".repeat(800) + " la inflación de Lima Metropolitana fue 1,97% en 2024 " + "relleno ".repeat(800);
+  const m = muestraFuente(texto, ["inflación", "Lima", "Metropolitana"]);
+  assert.match(m, /^intro/);
+  assert.match(m, /1,97%/);
+  assert.ok(m.length < 3200);
+});
+test("cadena de buscadores: si el primero falla o no trae nada, usa el siguiente", async () => {
+  const roto: Buscador = { nombre: "searxng", buscar: async () => { throw new Error("SearXNG HTTP 502"); } };
+  const vacio: Buscador = { nombre: "vacio", buscar: async () => [] };
+  const ok: Buscador = { nombre: "exa", buscar: async (q) => [{ url: "https://inei.gob.pe/a", titulo: "A", fecha: null, extracto: "x", consulta: q, buscador: "exa" }] };
+  const r = await buscarVarias(["q1", "q2"], 5, [roto, vacio, ok]);
+  assert.equal(r.resultados.length, 1); // deduplicado por URL
+  assert.deepEqual(r.porBuscador, { exa: 2 });
+  assert.equal(r.errores.length, 2);
+  assert.equal(parsearSearxng({ results: [{ url: "https://bcrp.gob.pe", title: "BCRP", content: "tasa 5%" }, { url: "javascript:x" }] }, "q").length, 1);
+});

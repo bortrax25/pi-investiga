@@ -1,0 +1,13 @@
+# Rúbrica: finanzas (v0, borrador de Claude; reemplazar con la tuya)
+
+Hereda `general.md`, y además:
+
+## Hace valiosa una página
+- Reporte oficial: SEC (10-K, 10-Q, 8-K), SMV, BCRP, INEI, comunicado de resultados de la propia empresa.
+- Cifras con periodo exacto (trimestre o año fiscal) y moneda.
+- Distingue entre dato observado y proyección.
+
+## Descarte inmediato
+- "Precio actual" o cotización sin marca de tiempo.
+- Agregadores de cotizaciones o resúmenes automáticos sin fuente.
+- Notas de análisis que solo opinan, cuando la pregunta pide la cifra.

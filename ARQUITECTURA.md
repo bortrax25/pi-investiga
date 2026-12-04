@@ -344,6 +344,27 @@ src/sim/correr.ts             CLI de simulación sobre el mismo pipeline
 - Las investigaciones se guardan en `./investigaciones` del directorio donde corre pi (o en `PI_INVESTIGA_DIR`).
 - Paralelismo por defecto 6 (Go lo admite: una `estandar` usa ~2 % de la ventana de 5 h).
 
+## 16. Filtrado con tu criterio (rev. 6, a partir del traspaso del 2026-12-03)
+
+```
+Plan (Director) → BUSQUEDA (SearXNG → Exa) → buscador puntúa por índice → DESCARGA (+ Exa Contents de respaldo)
+  → TRIAJE (pasada 1: rúbrica + ejemplos; relevante | dudosa | descartada + motivo)
+  → LECTURA (pasada 2: solo lo no descartado, relevantes primero) → COTEJO → HUECOS → … → FINAL (Director + auditor)
+  → Revisión independiente (revisor en frío) → anexo "Fuentes descartadas y por qué"
+```
+
+| Pieza | Dónde | Notas |
+|---|---|---|
+| Buscadores intercambiables | `src/web/buscar.ts` | Cadena por consulta: `PI_INVESTIGA_BUSCADORES` (por defecto `searxng,exa`). SearXNG en el PC (`C:\Users\Admin\searxng`, tarea programada "SearXNG", solo localhost) vía `scripts/tunel-searxng.sh`; si no responde, Exa |
+| Exa Contents | `contenidoExa()` | Respaldo cuando la descarga directa falla (~$1 por 1.000 páginas). Solo con clave propia |
+| Anti-bots | `descargar.ts` | Se reconoce (Imperva, Cloudflare, CAPTCHA) y se informa; **no se evade**. Ej.: bcrp.gob.pe → usar su API estadística oficial (pendiente) |
+| Triaje | rol `triador`, `schemas/triaje.json`, tabla `triaje` | DeepSeek con razonamiento bajo; muestra = inicio + ventana con los términos de la subpregunta |
+| Tu criterio | `rubricas/<perfil>.md` + `rubricas/ejemplos.json` | v0 escrita por Claude; reemplazar con la del usuario. Hasta 10 ejemplos del perfil por llamada |
+| Calibración | `evals/calibrar.ts exportar/importar` | Cada desacuerdo con "Por qué" se vuelve un ejemplo nuevo; informa el % de acuerdo |
+| Revisor en frío | rol `revisor`, `schemas/revision_fria.json` | Idea de `google/elephant-goldfish-model` implementada en nativo: no ve el proceso, solo el informe y los fragmentos; Kimi K3.1 Pro (modelo distinto de los operarios) |
+
+Repositorios del traspaso: de **LearnHarness** (AGPL) solo ideas, sin copiar código; de **dsh-superagent** la filosofía de mínima atención humana (ya alineada: el sistema solo habla al entregar o al pausar); el plugin **EGM** no se instaló (su idea se implementó en nativo; instalarlo requiere revisar su código primero).
+
 ## Fuentes
 
 - [Anthropic prohíbe usar suscripciones en harnesses de terceros — The Register](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access)

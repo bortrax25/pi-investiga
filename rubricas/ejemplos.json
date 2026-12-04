@@ -1,0 +1,33 @@
+{
+  "nota": "Ejemplos reales de páginas aceptadas y descartadas, con su porqué. Los marcados 'validado_por_usuario: false' salieron de corridas automáticas del 2026-12-03 y deben revisarse en la calibración.",
+  "ejemplos": [
+    {
+      "perfil": "finanzas",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-produccion-nacional-diciembre-2025.pdf",
+      "veredicto": "relevante",
+      "porque": "Informe técnico oficial del INEI con la cifra anual y el desglose por sectores.",
+      "validado_por_usuario": false
+    },
+    {
+      "perfil": "finanzas",
+      "url": "https://www.bcrp.gob.pe/estadisticas.html",
+      "veredicto": "descartada",
+      "porque": "Índice de series estadísticas del BCRP: solo enlaces, sin el dato.",
+      "validado_por_usuario": false
+    },
+    {
+      "perfil": "finanzas",
+      "url": "https://elperuano.pe/noticia/289262-economia-peruana-registro-un-crecimiento-de-344-anual-al-cierre-del-2025",
+      "veredicto": "relevante",
+      "porque": "Diario oficial que reproduce la cifra del INEI con fecha y fuente explícitas.",
+      "validado_por_usuario": false
+    },
+    {
+      "perfil": "general",
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones",
+      "veredicto": "descartada",
+      "porque": "Ficha/listado de publicaciones sin el contenido del informe.",
+      "validado_por_usuario": false
+    }
+  ]
+}

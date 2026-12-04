@@ -9,7 +9,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
   ajv.addSchema(JSON.parse(readFileSync(join(dir, f), "utf8")), f.replace(".json", ""));
 }
 
-export type Esquema = "brief" | "plan" | "revision" | "final" | "afirmacion" | "matriz" | "evento" | "candidatas";
+export type Esquema = "brief" | "plan" | "revision" | "final" | "afirmacion" | "matriz" | "evento" | "candidatas" | "triaje" | "revision_fria";
 
 export function validar<T>(esquema: Esquema, dato: unknown): T {
   const v = ajv.getSchema(esquema)!;

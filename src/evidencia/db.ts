@@ -45,6 +45,9 @@ create table if not exists director (
   id integer primary key, llamada text not null, ronda integer not null, salida_json text not null, creada text not null);
 create table if not exists evento (
   id integer primary key, ts text not null, estado text, actor text not null, tipo text not null, detalle text);
+create table if not exists triaje (
+  fuente_id integer primary key references fuente(id), veredicto text not null, motivo text not null,
+  criterios_json text, ronda integer not null, creada text not null);
 create virtual table if not exists afirmacion_fts using fts5(texto, content='afirmacion', content_rowid='id');
 create trigger if not exists afirmacion_ai after insert on afirmacion begin
   insert into afirmacion_fts(rowid, texto) values (new.id, new.texto); end;
@@ -159,6 +162,26 @@ export class Evidencia {
     if (candidataId) this.db.prepare("update candidata set descargada = 1 where id = ?").run(candidataId);
     return f.id as number;
   }
+  /** Pasada 1 del filtro (triaje): veredicto por fuente según la rúbrica. Idempotente por fuente. */
+  guardarTriaje(fuenteId: number, veredicto: "relevante" | "dudosa" | "descartada", motivo: string, criterios: string[] = []) {
+    if (!this.db.prepare("select 1 from fuente where id = ?").get(fuenteId)) throw new Error(`fuente inexistente: S${fuenteId}`);
+    this.db.prepare("insert or replace into triaje (fuente_id, veredicto, motivo, criterios_json, ronda, creada) values (?,?,?,?,?,?)")
+      .run(fuenteId, veredicto, motivo, JSON.stringify(criterios), this.inv().ronda, ahora());
+  }
+  triajes() {
+    return this.db.prepare(`select t.fuente_id, t.veredicto, t.motivo, t.criterios_json, t.ronda, f.url, f.titulo,
+      (select group_concat(subpregunta_id) from fuente_subpregunta fs where fs.fuente_id = f.id) as subpreguntas
+      from triaje t join fuente f on f.id = t.fuente_id order by t.fuente_id`).all() as any[];
+  }
+  /** Descartes para la auditoría del filtro: triaje "descartada" + candidatas que no se pudieron descargar. */
+  descartes() {
+    const triaje = (this.db.prepare(`select f.url, f.titulo, t.motivo from triaje t join fuente f on f.id = t.fuente_id where t.veredicto = 'descartada' order by f.id`).all() as any[])
+      .map((r) => ({ url: r.url, titulo: r.titulo, etapa: "triaje", motivo: r.motivo }));
+    const descarga = (this.db.prepare(`select url, titulo, error from candidata where descargada = -1 order by id`).all() as any[])
+      .map((r) => ({ url: r.url, titulo: r.titulo ?? r.url, etapa: "descarga", motivo: r.error }));
+    return [...triaje, ...descarga];
+  }
+
   marcarCandidataFallida(candidataId: number, error: string) {
     this.db.prepare("update candidata set descargada = -1, error = ? where id = ?").run(error, candidataId);
   }

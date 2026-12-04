@@ -5,7 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs"
 import { join } from "node:path";
 import { Evidencia } from "../evidencia/db.ts";
 import { descargar } from "../web/descargar.ts";
-import { buscarVarias, ExaSinCuota } from "../web/buscar.ts";
+import { buscarVarias, contenidoExa, ExaSinCuota } from "../web/buscar.ts";
+import { normalizar } from "../evidencia/normalizar.ts";
 import { validar } from "../comun/validar.ts";
 
 export const RAIZ = join(import.meta.dirname, "..", "..");
@@ -39,6 +40,10 @@ export interface Config {
   modOperario: string;
   modDirector: string;
   esfuerzoDirector?: string;
+  /** Revisor en frío al final (idea EGM): sin contexto, solo informe + fragmentos. Por defecto activo. */
+  revisorFrio?: boolean;
+  /** Modelo del revisor en frío (distinto de los operarios para que no comparta sus sesgos). */
+  modRevisor?: string;
   paralelo?: number;
   log?: (linea: string) => void;
 }
@@ -104,11 +109,12 @@ export function ultimoJSON(t: string): unknown {
 }
 
 // ---------- constantes de diseño ----------
-const K = { rapida: 3, estandar: 4, profunda: 5 } as const;
+// Candidatas descargadas por subpregunta: más que antes porque el triaje (pasada 1) filtra antes de leer.
+const K = { rapida: 4, estandar: 6, profunda: 8 } as const;
 const RONDAS = { rapida: 1, estandar: 2, profunda: 3 } as const;
 const N_SUB = { rapida: "3–4", estandar: "5–8", profunda: "8–15" } as const;
 /** Razonamiento por rol (ARQUITECTURA §2). */
-export const THINKING: Record<string, string> = { normalizador: "low", buscador: "low", lector: "medium", cotejador: "high", redactor: "medium", verificador: "high", director: "high" };
+export const THINKING: Record<string, string> = { normalizador: "low", buscador: "low", triador: "low", lector: "medium", cotejador: "high", redactor: "medium", verificador: "high", director: "high", revisor: "high" };
 const PLANTILLA: Record<string, string> = {
   general: "Respuesta (2–4 frases) → Evidencia por subpregunta → Contradicciones → Incertidumbres",
   finanzas: "Tesis → Datos (cifras con fecha) → Riesgos → Incertidumbres",
@@ -116,6 +122,30 @@ const PLANTILLA: Record<string, string> = {
   tecnico: "Resumen → Cómo funciona → Comparación → Recomendación → Incertidumbres",
 };
 const leerAgente = (r: string) => readFileSync(join(RAIZ, "agents", `${r}.md`), "utf8");
+/** Rúbrica del perfil (o general) + hasta 10 ejemplos reales del perfil: el criterio del usuario para el triaje. */
+function criterio(perfil: string) {
+  const leer = (f: string) => { try { return readFileSync(join(RAIZ, "rubricas", f), "utf8"); } catch { return ""; } };
+  const rubrica = [leer("general.md"), perfil !== "general" ? leer(`${perfil}.md`) : ""].filter(Boolean).join("\n\n");
+  let ejemplos: any[] = [];
+  try { ejemplos = JSON.parse(leer("ejemplos.json") || "{}").ejemplos ?? []; } catch {}
+  const delPerfil = ejemplos.filter((e) => e.perfil === perfil || e.perfil === "general").slice(-10)
+    .map((e) => ({ url: e.url, veredicto: e.veredicto, porque: e.porque }));
+  return { rubrica, ejemplos: delPerfil };
+}
+/** Muestra barata de una fuente para el triaje: inicio + la ventana con más términos de las subpreguntas. */
+export function muestraFuente(texto: string, terminos: string[], largo = 1500): string {
+  const inicio = texto.slice(0, largo);
+  if (texto.length <= largo * 2) return texto.slice(0, largo * 2);
+  const ts = [...new Set(terminos.map((t) => t.toLowerCase()).filter((t) => t.length > 3))];
+  const bajo = texto.toLowerCase();
+  let mejor = -1, puntos = 0;
+  for (let i = largo; i < texto.length - largo; i += Math.floor(largo / 2)) {
+    const v = bajo.slice(i, i + largo);
+    const p = ts.reduce((n, t) => n + (v.includes(t) ? 1 : 0), 0);
+    if (p > puntos) { puntos = p; mejor = i; }
+  }
+  return mejor < 0 ? inicio : `${inicio}\n[…]\n${texto.slice(mejor, mejor + largo)}`;
+}
 const dato = (x: unknown) => `<dato>\n${JSON.stringify(x, null, 1)}\n</dato>`;
 const esquema = (n: string) => { const s = JSON.parse(readFileSync(join(RAIZ, "schemas", `${n}.json`), "utf8")); delete s.$id; delete s.$schema; return s; };
 
@@ -160,7 +190,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
   async function llamar(rol: string, opts: Omit<LlamadaOpts, "modelo" | "thinking"> & { modelo?: string }): Promise<Respuesta> {
     const esDir = rol === "director";
     const motor = esDir ? cfg.director : cfg.operario;
-    const full: LlamadaOpts = { ...opts, modelo: opts.modelo ?? (esDir ? cfg.modDirector : cfg.modOperario), thinking: THINKING[rol] ?? "medium", esfuerzo: esDir ? cfg.esfuerzoDirector ?? "medium" : undefined };
+    const modeloRol = rol === "revisor" ? cfg.modRevisor ?? "opencode-go/kimi-k3.1-pro" : undefined;
+    const full: LlamadaOpts = { ...opts, modelo: opts.modelo ?? modeloRol ?? (esDir ? cfg.modDirector : cfg.modOperario), thinking: THINKING[rol] ?? "medium", esfuerzo: esDir ? cfg.esfuerzoDirector ?? "medium" : undefined };
     for (let intento = 0; ; intento++) {
       try { const r = await conCupo(() => motor(rol, full, ctx)); registrar(r._uso); return r; }
       catch (e) {
@@ -192,7 +223,7 @@ export async function investigar(cfg: Config): Promise<Resultado> {
   }
 
   /** JSON → JSON con validación y 2 reintentos con el error (ARQUITECTURA §1.5). */
-  async function estructurado<T>(rol: string, sistema: string, prompt: string, nombre: "brief" | "plan" | "revision" | "final" | "candidatas",
+  async function estructurado<T>(rol: string, sistema: string, prompt: string, nombre: "brief" | "plan" | "revision" | "final" | "candidatas" | "triaje" | "revision_fria",
     envolver?: (s: object) => object, extraer?: (x: any) => unknown, aceptar?: (x: any, intento: number) => void): Promise<T> {
     let p = prompt, ultimo = "";
     for (let i = 0; i < 3; i++) {
@@ -245,6 +276,33 @@ export async function investigar(cfg: Config): Promise<Resultado> {
     }
     writeFileSync(join(DIR, "informe.md"), guardado!.markdown);
     return veredicto;
+  }
+
+  /** Lista auditable de lo que el filtro dejó fuera (triaje y descargas fallidas). */
+  function anexoDescartes() {
+    const d = ev.descartes();
+    if (!d.length) return;
+    const fila = (x: any) => `- [${x.etapa}] [${String(x.titulo).replace(/[\[\]]/g, "").slice(0, 90)}](${x.url}) — ${String(x.motivo).slice(0, 180)}`;
+    appendFileSync(join(DIR, "informe.md"), `\n## Fuentes descartadas y por qué\n\nPara auditar el filtro (calibración: \`node evals/calibrar.ts exportar ${DIR}\`).\n\n${d.map(fila).join("\n")}\n`);
+  }
+
+  /** Revisor en frío (idea de google/elephant-goldfish-model): no vio el proceso; solo el informe final y los
+   *  fragmentos literales de cada fuente citada. Señala lo que quien escribió ya no ve. No edita el informe. */
+  async function revisionEnFrio() {
+    const md = readFileSync(join(DIR, "informe.md"), "utf8").split(/\n## Fuentes\n/)[0];
+    const ids = [...new Set([...md.matchAll(/\[S(\d+)\]/g)].map((m) => Number(m[1])))];
+    const fragmentos = ids.map((sid) => ({ fuente: `S${sid}`, fragmentos: (ev.db.prepare("select fragmento_exacto from afirmacion where fuente_id = ? limit 12").all(sid) as any[]).map((r) => r.fragmento_exacto.slice(0, 400)) }));
+    try {
+      const r = await estructurado<{ veredicto: string; hallazgos: { tipo: string; gravedad: string; frase: string; problema: string }[]; resumen: string }>("revisor", leerAgente("revisor"),
+        `<informe>\n${md}\n</informe>\nFragmentos literales por fuente citada:\n${dato(fragmentos)}`, "revision_fria");
+      ev.evento("revisor", "herramienta", { veredicto: r.veredicto, hallazgos: r.hallazgos.length });
+      const lineas = r.hallazgos.map((h) => `- **${h.gravedad} · ${h.tipo}** — «${h.frase.slice(0, 160)}»: ${h.problema}`).join("\n");
+      appendFileSync(join(DIR, "informe.md"), `\n## Revisión independiente\n\nRevisor en frío (sin acceso al proceso; solo el informe y los fragmentos citados) · veredicto: **${r.veredicto.replace("_", " ")}**\n\n${r.resumen}\n${lineas ? "\n" + lineas + "\n" : ""}`);
+      log(`revisor en frío: ${r.veredicto} (${r.hallazgos.length} hallazgos)`);
+    } catch (e) {
+      if (abortar(e)) throw e;
+      log(`  revisor en frío FALLÓ (${(e as Error).message.slice(0, 100)}); el informe se entrega sin esa sección`);
+    }
   }
 
   function panelDeUso(veredicto: string, extra = "") {
@@ -307,22 +365,68 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       ev.transicion("DESCARGA");
       const cands = ev.candidatasParaDescargar(K[profundidad]);
       const nuevas: { fuente: number; sub: string }[] = [];
+      let porExa = 0;
       await todas(cands.map((c) => sem(async () => {
         try {
           const d = await descargar(c.url);
           nuevas.push({ fuente: ev.guardarFuente(d, c.autoridad, c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
-        } catch (e) { ev.marcarCandidataFallida(c.candidataId, (e as Error).message); }
+        } catch (e) {
+          // Respaldo: contenido limpio vía Exa (páginas con JS, 403, muros). Solo con clave propia de Exa.
+          const motivo = (e as Error).message;
+          if (!/IP privada|protocolo|host local/.test(motivo)) {
+            try {
+              const x = await contenidoExa(c.url);
+              if (x) {
+                nuevas.push({ fuente: ev.guardarFuente({ url: c.url, titulo: x.titulo, autor: null, fechaPublicacion: null, texto: normalizar(x.texto) }, c.autoridad, c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
+                porExa++;
+                return;
+              }
+            } catch {}
+          }
+          ev.marcarCandidataFallida(c.candidataId, motivo);
+        }
       })));
-      log(`descarga: ${nuevas.length}/${cands.length} ok`);
+      log(`descarga: ${nuevas.length}/${cands.length} ok${porExa ? ` (${porExa} vía Exa Contents)` : ""}`);
       if ((ev.db.prepare("select count(*) n from fuente").get() as any).n === 0)
         throw new Error(`sin evidencia: ${cands.length} candidatas y ninguna fuente descargada en la ronda ${ronda}`);
 
-      // LECTURA en lotes de 2 fuentes
-      ev.transicion("LECTURA");
       const porFuente = new Map<number, Set<string>>();
       for (const x of nuevas) { if (!porFuente.has(x.fuente)) porFuente.set(x.fuente, new Set()); porFuente.get(x.fuente)!.add(x.sub); }
       const subsTodas = new Map(ev.subpreguntas().map((s) => [s.id, s]));
-      const ids = [...porFuente.keys()];
+
+      // TRIAJE (pasada 1 del filtro): barato, con la rúbrica y los ejemplos del usuario; deja traza auditable.
+      ev.transicion("TRIAJE");
+      const { rubrica, ejemplos } = criterio(perfil);
+      const porTriar = [...porFuente.keys()];
+      const lotesT: number[][] = [];
+      for (let i = 0; i < porTriar.length; i += 5) lotesT.push(porTriar.slice(i, i + 5));
+      const veredicto = new Map<number, string>();
+      await todas(lotesT.map((lote) => sem(async () => {
+        const paginas = lote.map((f) => {
+          const fu = ev.leerFuente(f, 0, 200000);
+          const subs = [...porFuente.get(f)!].map((q) => subsTodas.get(q)!);
+          const terminos = subs.flatMap((s) => `${s.texto} ${s.criterio}`.split(/[^\p{L}\p{N}]+/u));
+          return { fuente_id: f, titulo: fu.titulo, url: fu.url, fecha: fu.fecha_publicacion, subpreguntas: subs.map((s) => ({ id: s.id, texto: s.texto, criterio: s.criterio })), muestra: muestraFuente(fu.texto, terminos) };
+        });
+        try {
+          const out = await estructurado<{ veredictos: { fuente_id: number; veredicto: "relevante" | "dudosa" | "descartada"; motivo: string; criterios?: string[] }[] }>("triador", leerAgente("triador"),
+            `RÚBRICA DEL USUARIO (perfil ${perfil}):\n${rubrica}\n\nEJEMPLOS REALES DEL USUARIO:\n${dato(ejemplos)}\n\nPÁGINAS A TRIAR:\n${dato(paginas)}`, "triaje",
+            undefined, undefined, (x) => { const faltan = lote.filter((f) => !x.veredictos.some((v: any) => v.fuente_id === f)); if (faltan.length) throw new Error(`faltan veredictos para: ${faltan.join(", ")}`); });
+          for (const v of out.veredictos) if (lote.includes(v.fuente_id)) { ev.guardarTriaje(v.fuente_id, v.veredicto, v.motivo, v.criterios ?? []); veredicto.set(v.fuente_id, v.veredicto); }
+        } catch (e) {
+          if (abortar(e)) throw e;
+          // Si el triaje falla, no se pierde nada: todas pasan como "dudosa".
+          log(`  triador FALLÓ (${(e as Error).message.slice(0, 100)}); el lote pasa como dudosa`);
+          for (const f of lote) { ev.guardarTriaje(f, "dudosa", "triaje no disponible: pasa sin filtrar"); veredicto.set(f, "dudosa"); }
+        }
+      })));
+      const cuenta = (v: string) => [...veredicto.values()].filter((x) => x === v).length;
+      log(`triaje: ${cuenta("relevante")} relevantes, ${cuenta("dudosa")} dudosas, ${cuenta("descartada")} descartadas`);
+
+      // LECTURA (pasada 2, profunda): solo lo que no se descartó; primero las relevantes. Lotes de 2.
+      ev.transicion("LECTURA");
+      const orden = { relevante: 0, dudosa: 1 } as Record<string, number>;
+      const ids = [...porFuente.keys()].filter((f) => veredicto.get(f) !== "descartada").sort((a, b) => (orden[veredicto.get(a) ?? "dudosa"] ?? 1) - (orden[veredicto.get(b) ?? "dudosa"] ?? 1));
       const lotes: number[][] = [];
       for (let i = 0; i < ids.length; i += 2) lotes.push(ids.slice(i, i + 2));
       await todas(lotes.map((lote) => sem(async () => {
@@ -393,6 +497,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
     }
 
     const veredicto = await revisionFinal(veredictos);
+    if (cfg.revisorFrio !== false) await revisionEnFrio();
+    anexoDescartes();
     panelDeUso(veredicto, incompleta ? ` · ⚠ verificación incompleta: ${incompleta} citas sin verificar` : "");
     return veredicto;
   }

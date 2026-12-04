@@ -171,6 +171,9 @@ export async function descargar(url: string, timeoutMs = 20000): Promise<Descarg
       : tipo === "text/plain"
         ? { titulo: actual.toString(), autor: null, fechaPublicacion: null, texto: normalizar(await leerLimitado(res)) }
         : htmlATexto(await leerLimitado(res), actual.toString());
+    // Protección anti-bots (Imperva, Cloudflare, etc.): se reconoce y se informa, no se intenta evadir.
+    if (/Pardon Our Interruption|_Incapsula_Resource|Incapsula incident|cf-browser-verification|Just a moment\.\.\.|Attention Required! \| Cloudflare|captcha/i.test(r.texto + " " + r.titulo))
+      throw new Error("bloqueada por protección anti-bots del sitio (no se evade; buscar otra fuente o la API oficial)");
     if (r.texto.length < 300) throw new Error("texto útil insuficiente (¿página con JS o muro de pago?)");
     return { url, urlFinal: actual.toString(), ...r };
   }
