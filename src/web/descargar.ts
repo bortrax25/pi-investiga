@@ -32,10 +32,24 @@ async function pdfATexto(bytes: Uint8Array, url: string) {
   let text: string | string[];
   try { ({ text } = await extractText(bytes, { mergePages: true })); } finally { console.warn = warn; console.log = log; }
   let titulo = url.split("/").pop() ?? url;
-  try { const m = await getMeta(bytes); titulo = (m.info as any)?.Title || titulo; } catch {}
-  return { titulo, autor: null, fechaPublicacion: null, texto: normalizar(text as string) };
+  let autor: string | null = null, asunto: string | null = null;
+  try { const m = await getMeta(bytes); const i = m.info as any; titulo = i?.Title || titulo; autor = i?.Author || null; asunto = i?.Subject || null; } catch {}
+  const t = normalizar(text as string);
+  const presentacion: Presentacion = { descripcion: asunto, sitio: null, logo: false, idioma: null, doi: /\b10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/.exec(t.slice(0, 20000))?.[0]?.replace(/[.,;)]+$/, "") ?? null, revista: null, citation: false };
+  return { titulo, autor, fechaPublicacion: null, texto: t, presentacion };
 }
 
+/** Señales de presentación (criterio del usuario: "veo la calidad del título, la breve descripción, el logo,
+ *  el nombre… el insumo de calidad lo refleja en toda su presentación, en forma y en fondo"). */
+export interface Presentacion {
+  descripcion: string | null; // meta description / og:description
+  sitio: string | null;       // og:site_name / application-name
+  logo: boolean;              // og:image, apple-touch-icon o <img> de logo
+  idioma: string | null;
+  doi: string | null;         // citation_doi / dc.identifier
+  revista: string | null;     // citation_journal_title / conference / publisher
+  citation: boolean;          // tiene etiquetas citation_* (Google Scholar)
+}
 export interface Descarga {
   url: string;
   urlFinal: string;
@@ -43,6 +57,7 @@ export interface Descarga {
   autor: string | null;
   fechaPublicacion: string | null;
   texto: string; // normalizado
+  presentacion?: Presentacion;
 }
 
 function ipPrivada(ip: string): boolean {
@@ -84,14 +99,26 @@ function htmlATexto(html: string, url: string) {
   // Separadores de bloque para que el textContent no pegue párrafos.
   const conSaltos = html.replace(/<\/(p|div|li|h[1-6]|tr|td|th|section|article|blockquote|pre|figcaption|dd|dt)>|<br\s*\/?>/gi, (m) => m + "\n");
   const { document } = parseHTML(conSaltos);
-  const meta = (sel: string) => document.querySelector(sel)?.getAttribute("content") ?? null;
+  const meta = (sel: string) => document.querySelector(sel)?.getAttribute("content")?.trim() || null;
+  // Señales de presentación ANTES de que Readability modifique el documento.
+  const logo = !!(meta('meta[property="og:image"]') || document.querySelector('link[rel~="apple-touch-icon"], link[rel="icon"][sizes], img[src*="logo" i], img[alt*="logo" i], img[class*="logo" i], [class*="logo" i] img, svg[class*="logo" i]'));
+  const presentacion: Presentacion = {
+    descripcion: meta('meta[name="description"]') ?? meta('meta[property="og:description"]'),
+    sitio: meta('meta[property="og:site_name"]') ?? meta('meta[name="application-name"]') ?? meta('meta[name="citation_publisher"]'),
+    logo,
+    idioma: document.documentElement?.getAttribute("lang") ?? null,
+    doi: meta('meta[name="citation_doi"]') ?? meta('meta[name="dc.identifier"]') ?? meta('meta[name="DC.identifier"]'),
+    revista: meta('meta[name="citation_journal_title"]') ?? meta('meta[name="citation_conference_title"]') ?? meta('meta[name="citation_publisher"]'),
+    citation: !!document.querySelector('meta[name^="citation_"]'),
+  };
   const art = new Readability(document as unknown as Document, { charThreshold: 200 }).parse();
   const texto = art?.textContent ?? document.body?.textContent ?? "";
   return {
     titulo: art?.title || document.title || url,
     autor: art?.byline || meta('meta[name="author"]'),
-    fechaPublicacion: art?.publishedTime || meta('meta[property="article:published_time"]'),
+    fechaPublicacion: art?.publishedTime || meta('meta[property="article:published_time"]') || meta('meta[name="citation_publication_date"]') || meta('meta[name="citation_date"]'),
     texto: normalizar(texto),
+    presentacion,
   };
 }
 

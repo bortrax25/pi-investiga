@@ -368,6 +368,17 @@ Plan (Director) → BUSQUEDA (SearXNG → Exa) → buscador puntúa por índice 
 
 Repositorios del traspaso: de **LearnHarness** (AGPL) solo ideas, sin copiar código; de **dsh-superagent** la filosofía de mínima atención humana (ya alineada: el sistema solo habla al entregar o al pausar); el plugin **EGM** no se instaló (su idea se implementó en nativo; instalarlo requiere revisar su código primero).
 
+## 17. Tu criterio, implementado (rev. 7, 2026-12-04)
+
+| Lo que hace el usuario | Implementación |
+|---|---|
+| Abre todas las pestañas de todas las secciones | SearXNG con `categories=general,science,news` y resultados **intercalados por sección** (`intercalarSecciones`); 12 por consulta; el buscador elige amplio (hasta 12) y solo descarta basura; K por subpregunta 5/8/12 |
+| Juzga la presentación (título, descripción, logo, nombre) en forma y fondo | `descargar.ts` extrae `Presentacion` (descripción, sitio, logo, idioma, DOI, revista, `citation_*`) y se guarda en `fuente.meta_json`; el triaje evalúa forma → fondo → cotejo académico; rúbrica `general.md` v1 con sus palabras |
+| Coteja con validación académica mundial (ACM, IEEE, Springer…) | `src/web/academico.ts`: dominio de editorial/congreso, DOI y metadatos de Google Scholar → `revisado_por_pares` / `preprint` / `institucional`; sube la autoridad de forma determinista; motores académicos en SearXNG (OpenAlex, Crossref, arXiv, Europe PMC, Semantic Scholar, Google Scholar, PubMed) |
+| Costo | Lectura profunda: todas las relevantes; las dudosas solo si su subpregunta tiene < 2 relevantes |
+
+Reiniciar SearXNG en el PC: `scripts/reiniciar-searxng.ps1` (cierra solo los `python.exe` de `searx.webapp`; `schtasks /end` no los cierra).
+
 ## Fuentes
 
 - [Anthropic prohíbe usar suscripciones en harnesses de terceros — The Register](https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access)

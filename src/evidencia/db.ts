@@ -71,6 +71,8 @@ export class Evidencia {
   constructor(ruta: string) {
     this.db = new DatabaseSync(ruta);
     this.db.exec(ESQUEMA_SQL);
+    // Migración: señales de presentación y académicas por fuente (2026-12-04). Las BD viejas no la tienen.
+    try { this.db.exec("alter table fuente add column meta_json text"); } catch {}
   }
   cerrar() { this.db.close(); }
 
@@ -149,13 +151,13 @@ export class Evidencia {
     return out;
   }
 
-  guardarFuente(d: { url: string; titulo: string; autor: string | null; fechaPublicacion: string | null; texto: string }, autoridad: number, subpreguntaId: string, candidataId?: number) {
+  guardarFuente(d: { url: string; titulo: string; autor: string | null; fechaPublicacion: string | null; texto: string; meta?: unknown }, autoridad: number, subpreguntaId: string, candidataId?: number) {
     const hash = createHash("sha256").update(d.texto).digest("hex");
     const canon = urlCanonica(d.url);
     let f = this.db.prepare("select id from fuente where hash = ? or url_canonica = ?").get(hash, canon) as any;
     if (!f) {
-      const r = this.db.prepare("insert into fuente (url, url_canonica, titulo, autor, fecha_publicacion, autoridad, hash, texto_normalizado, creada) values (?,?,?,?,?,?,?,?,?)")
-        .run(d.url, canon, d.titulo, d.autor, d.fechaPublicacion, autoridad, hash, d.texto, ahora());
+      const r = this.db.prepare("insert into fuente (url, url_canonica, titulo, autor, fecha_publicacion, autoridad, hash, texto_normalizado, creada, meta_json) values (?,?,?,?,?,?,?,?,?,?)")
+        .run(d.url, canon, d.titulo, d.autor, d.fechaPublicacion, autoridad, hash, d.texto, ahora(), d.meta ? JSON.stringify(d.meta) : null);
       f = { id: Number(r.lastInsertRowid) };
     }
     this.db.prepare("insert or ignore into fuente_subpregunta values (?, ?)").run(f.id, subpreguntaId);
@@ -189,6 +191,12 @@ export class Evidencia {
   fuentes() {
     return (this.db.prepare(`select f.id, f.url, f.titulo, f.autoridad, length(f.texto_normalizado) as caracteres,
       group_concat(fs.subpregunta_id) as subpreguntas from fuente f left join fuente_subpregunta fs on fs.fuente_id = f.id group by f.id order by f.id`).all() as any[]);
+  }
+
+  /** Señales de presentación y académicas guardadas al descargar (null si no hay). */
+  metaFuente(id: number): any {
+    const r = this.db.prepare("select meta_json from fuente where id = ?").get(id) as any;
+    try { return r?.meta_json ? JSON.parse(r.meta_json) : null; } catch { return null; }
   }
 
   /** Datos completos de una fuente para volver a vincularla a otra subpregunta (guardarFuente es idempotente). */

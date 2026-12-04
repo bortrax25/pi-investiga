@@ -8,6 +8,7 @@ import { descargar } from "../web/descargar.ts";
 import { buscarVarias, contenidoExa, ExaSinCuota } from "../web/buscar.ts";
 import { normalizar } from "../evidencia/normalizar.ts";
 import { seriesRelevantes, periodo, consultarSerie } from "../datos/bcrp.ts";
+import { nivelAcademico, autoridadAcademica } from "../web/academico.ts";
 import { validar } from "../comun/validar.ts";
 
 export const RAIZ = join(import.meta.dirname, "..", "..");
@@ -110,8 +111,9 @@ export function ultimoJSON(t: string): unknown {
 }
 
 // ---------- constantes de diseño ----------
-// Candidatas descargadas por subpregunta: más que antes porque el triaje (pasada 1) filtra antes de leer.
-const K = { rapida: 4, estandar: 6, profunda: 8 } as const;
+// Candidatas descargadas por subpregunta. Criterio del usuario: "abro todas las pestañas… luego filtro":
+// se recolecta amplio y el filtro fino lo hace el triaje con la página abierta (forma y fondo).
+const K = { rapida: 5, estandar: 8, profunda: 12 } as const;
 const RONDAS = { rapida: 1, estandar: 2, profunda: 3 } as const;
 const N_SUB = { rapida: "3–4", estandar: "5–8", profunda: "8–15" } as const;
 /** Razonamiento por rol (ARQUITECTURA §2). */
@@ -351,15 +353,19 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       log(`ronda ${ronda}: búsqueda en ${abiertas.length} subpreguntas`);
       await todas(abiertas.map((s) => sem(async () => {
         try {
-          const { resultados, errores, sinCuota } = await buscarVarias(s.consultas, 8);
+          const { resultados, errores, sinCuota } = await buscarVarias(s.consultas, 12);
           if (sinCuota) throw new ProveedorNoListo(sinCuota.message);
           if (errores.length) log(`  búsqueda ${s.id}: ${errores.length} consultas fallaron (${errores[0].slice(0, 80)})`);
           if (!resultados.length) { log(`  búsqueda ${s.id}: sin resultados`); return; }
-          const lista = resultados.slice(0, 24).map((r, i) => ({ i, titulo: r.titulo.slice(0, 120), url: r.url, fecha: r.fecha, extracto: r.extracto }));
+          const lista = resultados.slice(0, 36).map((r, i) => ({ i, titulo: r.titulo.slice(0, 120), url: r.url, fecha: r.fecha, extracto: r.extracto, seccion: r.buscador.split(":")[1] ?? "web", academico: nivelAcademico(r.url).editorial }));
           const out = await estructurado<{ elegidas: { indice: number; relevancia: number; autoridad: number; motivo: string }[] }>("buscador", leerAgente("buscador"),
             `Perfil: ${perfil}\n${dato({ subpregunta: { id: s.id, texto: s.texto, criterio: s.criterio }, fuentes_preferidas: brief.fuentes_preferidas, dominios_vetados: brief.dominios_vetados })}\nResultados de búsqueda (elige por índice "i"):\n${dato(lista)}`,
             "candidatas", undefined, undefined, (x) => { for (const e of x.elegidas) if (!lista[e.indice]) throw new Error(`índice inexistente: ${e.indice}`); });
-          const r = ev.guardarCandidatas(s.id, out.elegidas.map((e) => ({ url: lista[e.indice].url, titulo: lista[e.indice].titulo, relevancia: e.relevancia, autoridad: e.autoridad, motivo: e.motivo })));
+          // Validación académica (determinista): editorial/congreso reconocido o preprint suben de prioridad.
+          const r = ev.guardarCandidatas(s.id, out.elegidas.map((e) => {
+            const ac = nivelAcademico(lista[e.indice].url);
+            return { url: lista[e.indice].url, titulo: lista[e.indice].titulo, relevancia: e.relevancia, autoridad: Math.max(e.autoridad, autoridadAcademica(ac.nivel)), motivo: ac.nivel ? `${e.motivo} [${ac.editorial}]` : e.motivo };
+          }));
           log(`  buscador ${s.id}: ${resultados.length} resultados → ${r.guardadas} candidatas`);
         } catch (e) { if (abortar(e)) throw e; log(`  buscador ${s.id} FALLÓ: ${(e as Error).message.slice(0, 150)}`); }
       })));
@@ -394,7 +400,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       await todas(cands.map((c) => sem(async () => {
         try {
           const d = await descargar(c.url);
-          nuevas.push({ fuente: ev.guardarFuente(d, c.autoridad, c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
+          const academico = nivelAcademico(d.urlFinal ?? c.url, d.presentacion ?? {}, d.texto);
+          nuevas.push({ fuente: ev.guardarFuente({ ...d, meta: { presentacion: d.presentacion ?? null, academico, origen: "directa" } }, Math.max(c.autoridad, autoridadAcademica(academico.nivel)), c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
         } catch (e) {
           // Respaldo: contenido limpio vía Exa (páginas con JS, 403, muros). Solo con clave propia de Exa.
           const motivo = (e as Error).message;
@@ -402,7 +409,8 @@ export async function investigar(cfg: Config): Promise<Resultado> {
             try {
               const x = await contenidoExa(c.url);
               if (x) {
-                nuevas.push({ fuente: ev.guardarFuente({ url: c.url, titulo: x.titulo, autor: null, fechaPublicacion: null, texto: normalizar(x.texto) }, c.autoridad, c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
+                const academico = nivelAcademico(c.url, {}, x.texto);
+                nuevas.push({ fuente: ev.guardarFuente({ url: c.url, titulo: x.titulo, autor: null, fechaPublicacion: null, texto: normalizar(x.texto), meta: { presentacion: null, academico, origen: "exa-contents" } }, Math.max(c.autoridad, autoridadAcademica(academico.nivel)), c.subpreguntaId, c.candidataId), sub: c.subpreguntaId });
                 porExa++;
                 return;
               }
@@ -431,7 +439,17 @@ export async function investigar(cfg: Config): Promise<Resultado> {
           const fu = ev.leerFuente(f, 0, 200000);
           const subs = [...porFuente.get(f)!].map((q) => subsTodas.get(q)!);
           const terminos = subs.flatMap((s) => `${s.texto} ${s.criterio}`.split(/[^\p{L}\p{N}]+/u));
-          return { fuente_id: f, titulo: fu.titulo, url: fu.url, fecha: fu.fecha_publicacion, subpreguntas: subs.map((s) => ({ id: s.id, texto: s.texto, criterio: s.criterio })), muestra: muestraFuente(fu.texto, terminos) };
+          const meta = ev.metaFuente(f) ?? {};
+          const pr = meta.presentacion ?? {};
+          let dominio = ""; try { dominio = new URL(fu.url).hostname.replace(/^www\./, ""); } catch {}
+          return {
+            fuente_id: f, url: fu.url, subpreguntas: subs.map((s) => ({ id: s.id, texto: s.texto, criterio: s.criterio })),
+            // Lo primero que mira el usuario: título, descripción, nombre del sitio y logo (forma)…
+            presentacion: { titulo: fu.titulo, descripcion: pr.descripcion ?? null, sitio: pr.sitio ?? null, dominio, logo: pr.logo ?? null, autor: (ev.leerFuenteCompleta(f).autor) ?? null, fecha: fu.fecha_publicacion ?? null, idioma: pr.idioma ?? null, origen: meta.origen ?? null },
+            // …y luego si tiene validación académica genuina.
+            academico: meta.academico ?? nivelAcademico(fu.url),
+            muestra: muestraFuente(fu.texto, terminos), // (fondo)
+          };
         });
         try {
           const out = await estructurado<{ veredictos: { fuente_id: number; veredicto: "relevante" | "dudosa" | "descartada"; motivo: string; criterios?: string[] }[] }>("triador", leerAgente("triador"),
@@ -451,7 +469,14 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       // LECTURA (pasada 2, profunda): solo lo que no se descartó; primero las relevantes. Lotes de 2.
       ev.transicion("LECTURA");
       const orden = { relevante: 0, dudosa: 1 } as Record<string, number>;
-      const ids = [...porFuente.keys()].filter((f) => veredicto.get(f) !== "descartada").sort((a, b) => (orden[veredicto.get(a) ?? "dudosa"] ?? 1) - (orden[veredicto.get(b) ?? "dudosa"] ?? 1));
+      // Todas las relevantes; las dudosas solo para subpreguntas con menos de 2 relevantes (cuida el costo).
+      const relevantesPorSub = new Map<string, number>();
+      for (const [f, subs] of porFuente) if (veredicto.get(f) === "relevante") for (const q of subs) relevantesPorSub.set(q, (relevantesPorSub.get(q) ?? 0) + 1);
+      const ids = [...porFuente.keys()]
+        .filter((f) => veredicto.get(f) === "relevante" || (veredicto.get(f) !== "descartada" && [...porFuente.get(f)!].some((q) => (relevantesPorSub.get(q) ?? 0) < 2)))
+        .sort((a, b) => (orden[veredicto.get(a) ?? "dudosa"] ?? 1) - (orden[veredicto.get(b) ?? "dudosa"] ?? 1));
+      const noLeidas = [...porFuente.keys()].filter((f) => veredicto.get(f) === "dudosa" && !ids.includes(f)).length;
+      if (noLeidas) log(`lectura: ${noLeidas} dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)`);
       const lotes: number[][] = [];
       for (let i = 0; i < ids.length; i += 2) lotes.push(ids.slice(i, i + 2));
       await todas(lotes.map((lote) => sem(async () => {

@@ -155,3 +155,18 @@ import { primerObjetoJSON } from "../src/datos/bcrp.ts";
 test("BCRP: tolera HTML de advertencias de PHP después del JSON", () => {
   assert.deepEqual(JSON.parse(primerObjetoJSON('{"a":{"b":"x}y"}}<br />\n<font size=\'1\'><table>{basura}</table>')), { a: { b: "x}y" } });
 });
+import { intercalarSecciones } from "../src/web/buscar.ts";
+import { nivelAcademico } from "../src/web/academico.ts";
+test("secciones intercaladas y validación académica determinista", () => {
+  const r = (u: string, c: string) => ({ url: u, titulo: u, fecha: null, extracto: "", consulta: "q", buscador: `searxng:${c}` });
+  const rs = [r("g1", "general"), r("g2", "general"), r("g3", "general"), r("s1", "science"), r("s2", "science"), r("n1", "news")];
+  assert.deepEqual(intercalarSecciones(rs, 4).map((x) => x.url), ["g1", "s1", "n1", "g2"]);
+  assert.equal(nivelAcademico("https://dl.acm.org/doi/10.1145/123").nivel, "revisado_por_pares");
+  assert.equal(nivelAcademico("https://ieeexplore.ieee.org/document/1").editorial, "IEEE");
+  assert.equal(nivelAcademico("https://link.springer.com/article/x").editorial, "Springer");
+  assert.equal(nivelAcademico("https://arxiv.org/abs/2401.1").nivel, "preprint");
+  assert.equal(nivelAcademico("https://www.pucp.edu.pe/x").nivel, "institucional");
+  assert.equal(nivelAcademico("https://revista.ejemplo.pe/art", { doi: "10.1234/abc", revista: "Revista X", citation: true }).nivel, "revisado_por_pares");
+  assert.equal(nivelAcademico("https://blog.ejemplo.com/x").nivel, null);
+  assert.equal(nivelAcademico("https://x.com/a", {}, "Disponible en doi: 10.1016/j.jeconom.2020.01.002.").doi, "10.1016/j.jeconom.2020.01.002");
+});

@@ -113,8 +113,20 @@ const turnoSearx = limitador(2, 400); // el servidor de SearXNG en el PC se satu
 export function parsearSearxng(d: any, consulta: string): Resultado[] {
   return (d?.results ?? []).filter((r: any) => /^https?:\/\//.test(r.url ?? "")).map((r: any) => ({
     url: r.url, titulo: String(r.title ?? r.url), fecha: r.publishedDate ? String(r.publishedDate).slice(0, 10) : null,
-    extracto: recortar(String(r.content ?? "")), consulta, buscador: "searxng",
+    extracto: recortar(String(r.content ?? "")), consulta, buscador: `searxng:${r.category ?? "general"}`,
   }));
+}
+
+/** "Abro todas las pestañas de todas las secciones": intercala web, académica y noticias en vez de
+ *  quedarse con los primeros n (que casi siempre son solo de la web general). */
+export function intercalarSecciones(rs: Resultado[], n: number, orden = ["general", "science", "news"]): Resultado[] {
+  const grupos = new Map<string, Resultado[]>();
+  for (const r of rs) { const c = r.buscador.split(":")[1] ?? "general"; if (!grupos.has(c)) grupos.set(c, []); grupos.get(c)!.push(r); }
+  const claves = [...orden.filter((c) => grupos.has(c)), ...[...grupos.keys()].filter((c) => !orden.includes(c))];
+  const out: Resultado[] = [];
+  for (let i = 0; out.length < n && claves.some((c) => grupos.get(c)!.length > i); i++)
+    for (const c of claves) { const r = grupos.get(c)![i]; if (r && out.length < n) out.push(r); }
+  return out;
 }
 export function searxng(base: string): Buscador {
   return {
@@ -124,12 +136,13 @@ export function searxng(base: string): Buscador {
       u.searchParams.set("q", consulta);
       u.searchParams.set("format", "json");
       u.searchParams.set("safesearch", "0");
+      u.searchParams.set("categories", process.env.PI_INVESTIGA_SEARXNG_CATEGORIAS ?? "general,science,news");
       const res = await fetch(u, { signal: AbortSignal.timeout(20000), headers: { accept: "application/json" } });
       if (!res.ok) throw new Error(`SearXNG HTTP ${res.status}`);
       const d = await res.json();
       // Motores caídos o con CAPTCHA aparecen en unresponsive_engines: se registran, no se ocultan.
       if ((d.unresponsive_engines ?? []).length && !(d.results ?? []).length) throw new Error(`SearXNG sin resultados; motores sin respuesta: ${JSON.stringify(d.unresponsive_engines).slice(0, 120)}`);
-      return parsearSearxng(d, consulta).slice(0, n);
+      return intercalarSecciones(parsearSearxng(d, consulta), n);
     }), 3, () => false),
   };
 }

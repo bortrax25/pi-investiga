@@ -1,4 +1,4 @@
-# Rúbrica: derecho-pe (v0, borrador de Claude; reemplazar con la tuya)
+# Rúbrica: derecho-pe (v0 en lo específico del perfil; hereda la v1 general del usuario)
 
 Hereda `general.md`, y además:
 

@@ -1,18 +1,23 @@
-# Rúbrica: general (v0, borrador de Claude; reemplazar con la tuya)
+# Rúbrica: general (v1, criterio del usuario del 2026-12-04)
 
-## Hace valiosa una página
-- **Datos primarios**: la entidad que produce el dato (organismo oficial, la empresa, el regulador, el autor del estudio), o un documento que lo reproduce con su fuente explícita.
-- **Detalle concreto**: cifras con unidad y periodo, fechas, nombres de normas o versiones; no solo afirmaciones generales.
-- **Fecha clara** y pertinente al periodo de la pregunta.
-- **Texto legible** en la página (no solo una imagen o una tabla sin contexto).
+> "Veo la calidad del título, la breve descripción de la página, el logo, el nombre; me enfoco en estos aspectos y busco que estén bien hechos y de una calidad superior. Mi principio se basa en que el insumo de calidad es aquel que lo refleja en toda su presentación, tanto en forma como en fondo, desde un inicio hasta el final."
+> "Busco que sean de origen académico genuino, validados por la comunidad académica mundial (ACM, IEEE, Springer…)."
 
-## Motivos de descarte inmediato
-- Portada, índice, listado de enlaces, buscador interno o ficha sin el contenido.
-- Agregador o granja de contenido que no cita de dónde saca el dato.
-- Página sobre otro periodo, otro país u otra entidad que la pedida.
-- Opinión o predicción presentada sin datos, cuando la pregunta pide hechos.
-- Duplicado de una fuente ya leída (misma nota republicada).
+## 1. Forma (primera impresión)
+- **Título**: bien redactado, específico, sin sensacionalismo ni errores.
+- **Breve descripción**: presente, clara y coherente con el título.
+- **Nombre y logo**: institución, revista o sitio identificable, con identidad visual propia.
+- Baja calidad: título genérico o "clickbait", sin descripción, sitio anónimo, plantilla de granja de contenido, exceso de publicidad.
 
-## Dudosa (leer solo si faltan fuentes)
-- Medio secundario serio que cita la fuente primaria, cuando la primaria no está disponible.
-- Página con el dato pero sin fecha.
+## 2. Fondo
+- Trae el dato concreto que pide la subpregunta (cifra con unidad y periodo, norma con artículo, versión con fecha).
+- Mantiene la calidad de principio a fin: si la presentación promete y el contenido no cumple, no pasa.
+
+## 3. Validación académica (cotejo)
+- **Prioridad máxima**: revisado por pares en editoriales o congresos reconocidos mundialmente (ACM, IEEE, Springer, Elsevier, Wiley, Nature, Science, Taylor & Francis, SAGE, Cambridge, Oxford, JSTOR…).
+- **Alta**: preprints y working papers reconocidos (arXiv, SSRN, NBER) y universidades.
+- Datos oficiales (gobierno, regulador, banco central, la propia empresa) siguen siendo la fuente primaria para cifras oficiales aunque no sean académicos.
+
+## Descarte inmediato
+- Portada, índice o listado sin el contenido; duplicado de una fuente ya leída.
+- Otro periodo, país o tema que el pedido.
