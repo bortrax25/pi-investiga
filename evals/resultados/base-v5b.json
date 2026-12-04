@@ -1,0 +1,103 @@
+{
+  "etiqueta": "base-v5b",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "estandar",
+  "agregados": {
+    "preguntas": 1,
+    "citas_respaldadas": 0.9921259842519685,
+    "cobertura_2_fuentes": 1,
+    "contradicciones_conocidas": 1,
+    "hechos_clave": 1,
+    "sin_intervencion": 1,
+    "fuente_primaria": 1,
+    "cifras_sin_cita": 0,
+    "usd_total": 0.6648114980000001,
+    "minutos_medios": 30.082533333333334
+  },
+  "filas": [
+    {
+      "id": "der-2",
+      "perfil": "derecho-pe",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 30.082533333333334,
+      "hechos": [
+        {
+          "id": "tres-meses",
+          "ok": true
+        },
+        {
+          "id": "ampliacion",
+          "ok": true
+        },
+        {
+          "id": "ds-003-97",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.6648114980000001,
+      "metricas": {
+        "investigacion": "2026-12-04-cuanto-dura-el-periodo-de-prueba-en-un-c-514cd7",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 65,
+        "descargas_ok": 60,
+        "descargas_fallidas": 2,
+        "errores_descarga": [
+          {
+            "error": "getaddrinfo ENOTFOUND go",
+            "n": 1
+          },
+          {
+            "error": "fetch failed",
+            "n": 1
+          }
+        ],
+        "fuentes": 46,
+        "afirmaciones": 239,
+        "rechazadas_por_fragmento": 14,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 9,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 1,
+          "respalda": 126
+        },
+        "citas_respaldadas": 0.9921259842519685,
+        "informe_final": true,
+        "citas_S_en_informe": 139,
+        "fuentes_citadas": 30,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "diariooficial.elperuano.pe",
+          "www2.congreso.gob.pe",
+          "natlex.ilo.org",
+          "leyteca.com",
+          "www3.congreso.gob.pe",
+          "juris.pe",
+          "cdn.www.gob.pe",
+          "lpderecho.pe",
+          "spijweb.minjus.gob.pe",
+          "oas.org",
+          "tc.gob.pe",
+          "revistas.pj.gob.pe",
+          "elperuano.pe",
+          "dialnet.unirioja.es",
+          "une.edu.pe",
+          "repositorio.upn.edu.pe",
+          "busquedas.elperuano.pe",
+          "conocimiento.servir.gob.pe"
+        ]
+      }
+    }
+  ]
+}

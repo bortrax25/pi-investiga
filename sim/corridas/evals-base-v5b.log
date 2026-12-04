@@ -1,1 +1,29 @@
 ▶ der-2 (derecho-pe) ¿Cuánto dura el período de prueba en un contrato laboral en el régimen privado peruano?
+  der-2 [1805s] ENTREGADA en 30.1 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5b/2026-12-04-cuanto-dura-el-periodo-de-prueba-en-un-c-514cd7/informe.md
+■ der-2: ENTREGADA · hechos 3/3 · citas 99.2 % · 30.1 min
+
+# Evaluación base-v5b
+
+  Director: `opencode-go/kimi-k3.1-pro` · operarios: `opencode-go/deepseek-v4.1-flash` · profundidad: `estandar` · 1 preguntas
+
+  ## Umbrales (ARQUITECTURA §12)
+
+  | Métrica | Resultado | Umbral | |
+  |---|---|---|---|
+  | Citas verificables (verificador) | 99.2 % | ≥ 98 % | ✅ |
+| Cobertura del plan (≥2 fuentes) | 100.0 % | ≥ 90 % | ✅ |
+| Contradicciones conocidas explicadas | 100.0 % | 100 % | ✅ |
+| Corridas sin intervención | 100.0 % | ≥ 95 % | ✅ |
+  | Hechos clave correctos (oro) | 100.0 % | — | |
+  | Cita al menos una fuente primaria esperada | 100.0 % | — | |
+  | Frases con cifras sin cita | 0 | 0 | ✅ |
+  | Costo total (USD según pi) | $0.66 | — | |
+  | Duración media | 30.1 min | — | |
+
+  ## Por pregunta
+
+  | Id | Estado | Hechos | Contradicciones | Citas | Cob. 2 f. | Fuente primaria | Min | USD |
+  |---|---|---|---|---|---|---|---|---|
+  | der-2 | ENTREGADA | ✅tres-meses ✅ampliacion ✅ds-003-97 | — | 99.2 % | 100.0 % | ✅ | 30.1 | 0.66 |
+  
+  
