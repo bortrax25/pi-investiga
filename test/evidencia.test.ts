@@ -163,6 +163,7 @@ test("secciones intercaladas y validación académica determinista", () => {
   assert.deepEqual(intercalarSecciones(rs, 4).map((x) => x.url), ["g1", "s1", "n1", "g2"]);
   assert.equal(nivelAcademico("https://dl.acm.org/doi/10.1145/123").nivel, "revisado_por_pares");
   assert.equal(nivelAcademico("https://ieeexplore.ieee.org/document/1").editorial, "IEEE");
+  assert.equal(nivelAcademico("https://www.ias.edu/scholars/x").editorial, "Institute for Advanced Study (IAS)");
   assert.equal(nivelAcademico("https://link.springer.com/article/x").editorial, "Springer");
   assert.equal(nivelAcademico("https://arxiv.org/abs/2401.1").nivel, "preprint");
   assert.equal(nivelAcademico("https://www.pucp.edu.pe/x").nivel, "institucional");

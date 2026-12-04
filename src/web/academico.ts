@@ -6,6 +6,8 @@ export type NivelAcademico = "revisado_por_pares" | "preprint" | "institucional"
 
 /** Editoriales, revistas y congresos con revisión por pares reconocidos a nivel mundial. */
 const PARES: [RegExp, string][] = [
+  // Referentes nombrados por el usuario: "IAS, ACM, Springer…". IAS = Institute for Advanced Study (Princeton).
+  [/(^|\.)ias\.edu$/, "Institute for Advanced Study (IAS)"],
   [/(^|\.)acm\.org$/, "ACM"], [/(^|\.)ieee\.org$/, "IEEE"], [/(^|\.)computer\.org$/, "IEEE Computer Society"],
   [/(^|\.)springer\.com$|(^|\.)springeropen\.com$/, "Springer"], [/(^|\.)nature\.com$/, "Nature (Springer Nature)"],
   [/(^|\.)sciencedirect\.com$|(^|\.)elsevier\.com$|(^|\.)cell\.com$|(^|\.)thelancet\.com$/, "Elsevier"],
