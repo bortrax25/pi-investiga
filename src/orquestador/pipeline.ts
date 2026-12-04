@@ -491,11 +491,27 @@ export async function investigar(cfg: Config): Promise<Resultado> {
     let correcciones = "";
     let veredictos: any[] = [];
     let incompleta = 0;
+    let versionAntes: number | undefined;
     for (let vuelta = 0; vuelta < 2; vuelta++) {
+      versionAntes = ev.informeActual()?.version;
       ev.transicion("REDACCION");
       const d = await llamar("redactor", { sistema: leerAgente("redactor"), herramientas: ["evidencia_consultar", "informe_guardar"],
         prompt: `Pregunta: ${pregunta}\nPlantilla (${perfil}): ${PLANTILLA[perfil] ?? PLANTILLA.general}\n${dato({ subpreguntas: subs, contradicciones: contrad })}${correcciones}` });
       log(`redactor v${vuelta + 1}: ${String(d.result).trim().split("\n")[0].slice(0, 100)}`);
+      // El redactor a veces devuelve el informe como texto en vez de llamar a informe_guardar (der-2, base-v5).
+      const antes = versionAntes;
+      if (ev.informeActual()?.version === antes) {
+        const texto = String(d.result);
+        let guardado = false;
+        if (/\[A\d+\]/.test(texto)) {
+          try { ev.guardarInforme(texto.replace(/^```(?:markdown|md)?\s*|```\s*$/g, "").trim()); guardado = true; log("  redactor no usó informe_guardar: el orquestador guardó su texto (validado)"); }
+          catch (e) { log(`  el texto del redactor no pasó la validación: ${(e as Error).message.slice(0, 120)}`); }
+        }
+        if (!guardado) {
+          await llamar("redactor", { sistema: leerAgente("redactor"), herramientas: ["evidencia_consultar", "informe_guardar"],
+            prompt: `Pregunta: ${pregunta}\nPlantilla (${perfil}): ${PLANTILLA[perfil] ?? PLANTILLA.general}\n${dato({ subpreguntas: subs, contradicciones: contrad })}${correcciones}\n\nIMPORTANTE: tu informe solo cuenta si lo guardas llamando a la herramienta informe_guardar. No lo escribas como respuesta.` });
+        }
+      }
       const herrV = ["informe_leer", "evidencia_consultar", "fuente_leer", "verificacion_guardar"];
       // El verificador nunca tumba la corrida: si falla, se sigue y el informe queda con verificación incompleta.
       const verificar = async (prompt: string) => {

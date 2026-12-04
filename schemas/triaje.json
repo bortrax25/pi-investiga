@@ -34,7 +34,7 @@
           "motivo": {
             "type": "string",
             "minLength": 5,
-            "maxLength": 200
+            "maxLength": 300
           },
           "criterios": {
             "type": "array",

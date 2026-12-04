@@ -1,0 +1,356 @@
+{
+  "etiqueta": "base-v5",
+  "modDirector": "opencode-go/kimi-k3.1-pro",
+  "modOperario": "opencode-go/deepseek-v4.1-flash",
+  "profundidad": "estandar",
+  "agregados": {
+    "preguntas": 6,
+    "citas_respaldadas": 0.9635848285344091,
+    "cobertura_2_fuentes": 1,
+    "contradicciones_conocidas": 1,
+    "hechos_clave": 0.7272727272727273,
+    "sin_intervencion": 0.8333333333333334,
+    "fuente_primaria": 1,
+    "cifras_sin_cita": 0,
+    "usd_total": 2.505506254,
+    "minutos_medios": 24.51368333333333
+  },
+  "filas": [
+    {
+      "id": "der-2",
+      "perfil": "derecho-pe",
+      "estado": "FALLIDA",
+      "motivo": "no hay informe",
+      "minutos": 21.706216666666666,
+      "hechos": [
+        {
+          "id": "tres-meses",
+          "ok": false
+        },
+        {
+          "id": "ampliacion",
+          "ok": false
+        },
+        {
+          "id": "ds-003-97",
+          "ok": false
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": false,
+      "usd": 0.33158422200000004
+    },
+    {
+      "id": "fin-1",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 26.65325,
+      "hechos": [
+        {
+          "id": "lima-1.97",
+          "ok": true
+        },
+        {
+          "id": "meta-1-3",
+          "ok": true
+        }
+      ],
+      "contradicciones": [
+        {
+          "id": "lima-vs-nacional",
+          "ok": true
+        }
+      ],
+      "dominio_primario": true,
+      "usd": 0.537548148,
+      "metricas": {
+        "investigacion": "2026-12-04-cual-fue-la-inflacion-de-peru-en-2024-y--0c38d8",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 44,
+        "descargas_ok": 41,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 42,
+        "afirmaciones": 129,
+        "rechazadas_por_fragmento": 3,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 19,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 4,
+          "respalda": 82
+        },
+        "citas_respaldadas": 0.9534883720930233,
+        "informe_final": true,
+        "citas_S_en_informe": 92,
+        "fuentes_citadas": 26,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "gestion.pe",
+          "cdn.www.gob.pe",
+          "inei.gob.pe",
+          "gob.pe",
+          "investigacion.bcrp.gob.pe",
+          "elcomercio.pe",
+          "andina.pe",
+          "estadisticas.bcrp.gob.pe",
+          "bcrp.gob.pe",
+          "tvperu.gob.pe",
+          "bbvaresearch.com",
+          "imf.org",
+          "thedocs.worldbank.org",
+          "documents1.worldbank.org",
+          "cdn.aglty.io"
+        ]
+      }
+    },
+    {
+      "id": "fin-2",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 34.55081666666667,
+      "hechos": [
+        {
+          "id": "tasa-5",
+          "ok": true
+        },
+        {
+          "id": "siete-recortes",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.45459819199999996,
+      "metricas": {
+        "investigacion": "2026-12-04-en-que-nivel-cerro-la-tasa-de-interes-de-c3b6a6",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 5,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 39,
+        "descargas_ok": 36,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 32,
+        "afirmaciones": 149,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 9,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 2,
+          "respalda": 71
+        },
+        "citas_respaldadas": 0.9726027397260274,
+        "informe_final": true,
+        "citas_S_en_informe": 117,
+        "fuentes_citadas": 26,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "bbvaresearch.com",
+          "andina.pe",
+          "gestion.pe",
+          "estadisticas.bcrp.gob.pe",
+          "bcrp.gob.pe",
+          "larepublica.pe",
+          "focus-economics.com",
+          "onp.gob.pe",
+          "inversionistas.net",
+          "revistaeconomia.com",
+          "bloomberglinea.com"
+        ]
+      }
+    },
+    {
+      "id": "fin-3",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 28.4511,
+      "hechos": [
+        {
+          "id": "pbi-3.3",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.505244918,
+      "metricas": {
+        "investigacion": "2026-12-04-cuanto-crecio-el-pbi-de-peru-en-2024-seg-3c2d42",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 7,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 39,
+        "descargas_ok": 38,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 33,
+        "afirmaciones": 139,
+        "rechazadas_por_fragmento": 2,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 29,
+        "borradores": 2,
+        "verificacion": {
+          "parcial": 7,
+          "respalda": 88
+        },
+        "citas_respaldadas": 0.9263157894736842,
+        "informe_final": true,
+        "citas_S_en_informe": 93,
+        "fuentes_citadas": 21,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "gob.pe",
+          "inei.gob.pe",
+          "estadisticas.bcrp.gob.pe",
+          "bbvaresearch.com",
+          "gestion.pe",
+          "larepublica.pe",
+          "amcham.org.pe"
+        ]
+      }
+    },
+    {
+      "id": "fin-4",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 20.243116666666666,
+      "hechos": [
+        {
+          "id": "ingresos-130.5",
+          "ok": true
+        },
+        {
+          "id": "data-center",
+          "ok": true
+        }
+      ],
+      "contradicciones": [
+        {
+          "id": "total-vs-datacenter",
+          "ok": true
+        }
+      ],
+      "dominio_primario": true,
+      "usd": 0.40505224799999995,
+      "metricas": {
+        "investigacion": "2026-12-04-cuales-fueron-los-ingresos-totales-de-nv-370f13",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 2,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 41,
+        "descargas_ok": 38,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 28,
+        "afirmaciones": 128,
+        "rechazadas_por_fragmento": 3,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 15,
+        "borradores": 1,
+        "verificacion": {
+          "parcial": 2,
+          "respalda": 56
+        },
+        "citas_respaldadas": 0.9655172413793104,
+        "informe_final": true,
+        "citas_S_en_informe": 108,
+        "fuentes_citadas": 20,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "sec.gov",
+          "investor.nvidia.com",
+          "cnbc.com",
+          "s201.q4cdn.com",
+          "companiesmarketcap.com",
+          "eetimes.com",
+          "sdxcentral.com",
+          "theguardian.com",
+          "reuters.com"
+        ]
+      }
+    },
+    {
+      "id": "fin-5",
+      "perfil": "finanzas",
+      "estado": "ENTREGADA",
+      "veredicto": "aprobar_con_cambios",
+      "minutos": 15.4776,
+      "hechos": [
+        {
+          "id": "apple-391",
+          "ok": true
+        }
+      ],
+      "contradicciones": [],
+      "dominio_primario": true,
+      "usd": 0.271478526,
+      "metricas": {
+        "investigacion": "2026-12-04-cuales-fueron-los-ingresos-netos-net-sal-57fc1d",
+        "estado": "ENTREGADA",
+        "profundidad": "estandar",
+        "rondas": 1,
+        "subpreguntas": 6,
+        "cobertura_1_fuente": 1,
+        "cobertura_2_fuentes": 1,
+        "candidatas": 36,
+        "descargas_ok": 34,
+        "descargas_fallidas": 0,
+        "errores_descarga": [],
+        "fuentes": 19,
+        "afirmaciones": 78,
+        "rechazadas_por_fragmento": 0,
+        "fragmentos_reverificados": 1,
+        "contradicciones": 4,
+        "borradores": 2,
+        "verificacion": {
+          "respalda": 55
+        },
+        "citas_respaldadas": 1,
+        "informe_final": true,
+        "citas_S_en_informe": 42,
+        "fuentes_citadas": 14,
+        "citas_S_inexistentes": [],
+        "frases_con_cifra_sin_cita": 0,
+        "ejemplos_sin_cita": [],
+        "dominios_citados": [
+          "sec.gov",
+          "d18rn0p25nwr6d.cloudfront.net",
+          "macrotrends.net",
+          "tradingview.com",
+          "stockanalysis.com",
+          "s2.q4cdn.com",
+          "apple.com",
+          "finance.yahoo.com",
+          "cnbc.com"
+        ]
+      }
+    }
+  ]
+}

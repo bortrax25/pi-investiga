@@ -1,0 +1,23 @@
+▶ fin-1 (finanzas) ¿Cuál fue la inflación de Perú en 2024 y cómo se compara con la meta del BCRP?
+▶ fin-2 (finanzas) ¿En qué nivel cerró la tasa de interés de referencia del BCRP en 2024 y cuántas veces la redujo durante el año?
+▶ fin-3 (finanzas) ¿Cuánto creció el PBI de Perú en 2024 según el INEI?
+▶ fin-4 (finanzas) ¿Cuáles fueron los ingresos totales de NVIDIA en su año fiscal 2025 y qué segmento los impulsó?
+▶ fin-5 (finanzas) ¿Cuáles fueron los ingresos netos (net sales) de Apple en su año fiscal 2024?
+  fin-5 [ 929s] ENTREGADA en 15.5 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5/2026-12-04-cuales-fueron-los-ingresos-netos-net-sal-57fc1d/informe.md
+■ fin-5: ENTREGADA · hechos 1/1 · citas 100.0 % · 15.5 min
+▶ der-1 (derecho-pe) ¿Cuál es el plazo de prescripción de la acción personal en el Código Civil peruano?
+  fin-4 [1215s] ENTREGADA en 20.2 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5/2026-12-04-cuales-fueron-los-ingresos-totales-de-nv-370f13/informe.md
+■ fin-4: ENTREGADA · hechos 2/2 · citas 96.6 % · 20.2 min
+▶ der-2 (derecho-pe) ¿Cuánto dura el período de prueba en un contrato laboral en el régimen privado peruano?
+  fin-1 [1599s] ENTREGADA en 26.7 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5/2026-12-04-cual-fue-la-inflacion-de-peru-en-2024-y--0c38d8/informe.md
+■ fin-1: ENTREGADA · hechos 2/2 · citas 95.3 % · 26.7 min
+▶ der-3 (derecho-pe) ¿Cuándo deben los empleadores en Perú depositar la CTS de sus trabajadores?
+  fin-3 [1707s] ENTREGADA en 28.4 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5/2026-12-04-cuanto-crecio-el-pbi-de-peru-en-2024-seg-3c2d42/informe.md
+■ fin-3: ENTREGADA · hechos 1/1 · citas 92.6 % · 28.5 min
+▶ der-4 (derecho-pe) ¿Cuál es el plazo máximo para que una entidad pública resuelva un procedimiento administrativo según el TUO de la Ley 27444?
+  fin-2 [2073s] ENTREGADA en 34.6 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/evals-base-v5/2026-12-04-en-que-nivel-cerro-la-tasa-de-interes-de-c3b6a6/informe.md
+■ fin-2: ENTREGADA · hechos 2/2 · citas 97.3 % · 34.6 min
+▶ der-5 (derecho-pe) ¿Cuáles son los requisitos de edad y aportes para una pensión de jubilación completa en el Sistema Nacional de Pensiones (ONP)?
+  der-2 [1302s] FALLIDA: no hay informe
+■ der-2: FALLIDA · hechos 0/3 · citas — · 21.7 min
+▶ tec-1 (tecnico) ¿Cuándo salió Python 3.13 y cuáles fueron sus novedades experimentales más importantes?
