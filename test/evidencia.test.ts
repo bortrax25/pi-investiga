@@ -184,3 +184,7 @@ test("SPIJ: fuente oficial exenta de la regla del título legible", () => {
   assert.equal(senalOficial("https://spij.minjus.gob.pe/x")?.excepcionForma, true);
   assert.equal(senalOficial("https://docs.peru.justia.com/federales/leyes/26887.pdf"), null);
 });
+test("la numeración de listas no cuenta como cifra sin cita", () => {
+  assert.deepEqual(Evidencia.frasesSinCita("1.organizar los experimentos con issues y project boards;\n2) documentar cada cambio en el repositorio;"), []);
+  assert.equal(Evidencia.frasesSinCita("1. El 71% usa Python.").length, 1);
+});

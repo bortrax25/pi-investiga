@@ -121,7 +121,9 @@ export async function exportarCarpeta(dirInv: string, destinoBase = join(homedir
     while (i < fuentes.length) {
       const f = fuentes[i++];
       const archivo = `S${String(f.id).padStart(2, "0")}-${slug(f.titulo, 50) || "fuente"}.pdf`;
-      const via = await obtenerPdf(f.url, join(dirPdf, archivo), f, f.texto_normalizado);
+      // Re-exportar no vuelve a descargar: se reutiliza el PDF ya guardado (la vía queda en fuentes.json).
+      const previo = (() => { try { return JSON.parse(readFileSync(join(carpeta, "fuentes.json"), "utf8")).find((x: any) => x.id === `S${f.id}` && x.pdf === archivo)?.via; } catch { return undefined; } })();
+      const via = previo && existsSync(join(dirPdf, archivo)) ? previo : await obtenerPdf(f.url, join(dirPdf, archivo), f, f.texto_normalizado);
       if (via) resultado.set(f.id, { archivo, via });
       process.stdout.write(`  S${f.id}: ${via || "sin PDF"} — ${f.url.slice(0, 80)}\n`);
     }

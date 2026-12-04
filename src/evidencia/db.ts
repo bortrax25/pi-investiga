@@ -309,7 +309,7 @@ export class Evidencia {
     return markdown.split("\n")
       .filter((l) => !/^\s*(#|\|)/.test(l)) // títulos y tablas
       .flatMap((l) => l.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/))
-      .map((s) => s.replace(/^\s*([-*]|\d+\.)\s+/, "").trim())
+      .map((s) => s.replace(/^\s*([-*]|\d+[.)])\s*/, "").replace(/^\*\*\d+[.)]\*\*\s*/, "").trim()) // numeración de listas ("1.", "1)", "1.organizar") no es una cifra
       .filter((s) => s.length > 12 && !s.endsWith(":"))
       .filter((s) => /\d/.test(s.replace(/\b[QAS]\d+\b/g, "").replace(/\[A\d+\]/g, "").replace(/\b(19|20)\d{2}\b/g, "")) && !/\[A\d+\]/.test(s));
   }

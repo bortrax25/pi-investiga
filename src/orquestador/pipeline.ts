@@ -251,7 +251,7 @@ export async function investigar(cfg: Config): Promise<Resultado> {
   /** FINAL: Director + auditor jefe. Último recurso: quitar frases sin cita. Si falla igual: entregar el borrador verificado. */
   async function revisionFinal(veredictos: any[]): Promise<string> {
     ev.transicion("FINAL");
-    const inf = ev.informeActual();
+    const inf = ev.db.prepare("select * from informe where estado = 'borrador' order by version desc limit 1").get() as any;
     if (!inf) throw new Error("no hay borrador para la revisión final");
     let guardado: { version: number; markdown: string } | undefined;
     let veredicto = "";
@@ -265,7 +265,10 @@ export async function investigar(cfg: Config): Promise<Resultado> {
           catch (e) {
             if (intento < 2 || !/RECHAZADO: .*sin cita/.test((e as Error).message)) throw e;
             const q = Evidencia.quitarFrasesSinCita(x.markdown);
-            x.final.limitaciones = [...(x.final.limitaciones ?? []), `Se eliminaron ${q.quitadas.length} frase(s) de la revisión final con cifras sin cita: ${q.quitadas.map((f) => `«${f.slice(0, 80)}»`).join(" · ")}`].slice(0, 10);
+            // La nota debe caber en el esquema `final` (limitaciones: máx. 400 caracteres cada una, máx. 10):
+            // en la corrida del 2026-12-04 una nota más larga invalidó TODA la revisión de Opus.
+            const nota = `Se eliminaron ${q.quitadas.length} frase(s) con cifras sin cita: ${q.quitadas.map((f) => `«${f.slice(0, 60)}»`).join(" · ")}`;
+            x.final.limitaciones = [...(x.final.limitaciones ?? []).slice(0, 9), nota.length > 400 ? nota.slice(0, 397) + "…" : nota];
             log(`  director: se eliminaron ${q.quitadas.length} frases con cifras sin cita (último recurso)`);
             guardado = ev.guardarFinal(x.final, q.markdown);
           }
@@ -320,11 +323,14 @@ export async function investigar(cfg: Config): Promise<Resultado> {
   // ---------- pipeline ----------
   async function principal(): Promise<string> {
     if (cfg.continuar) {
-      const inf = ev.informeActual();
+      // El último BORRADOR (citas [A#]); una versión "final" ya trae [S#] y no sirve para revisar.
+      const inf = ev.db.prepare("select * from informe where estado = 'borrador' order by version desc limit 1").get() as any;
       if (!inf) throw new Error(`no hay borrador en ${DIR}: continuar hoy solo retoma desde la revisión final`);
       const ver = ev.db.prepare("select afirmacion_id, veredicto, nota from verificacion where informe_version = ?").all(inf.version) as any[];
       log(`continuar ${id}: borrador v${inf.version} con ${ver.length} veredictos → revisión final (director=${cfg.modDirector})`);
       const v = await revisionFinal(ver);
+      if (cfg.revisorFrio !== false) await revisionEnFrio();
+      anexoDescartes();
       panelDeUso(v, " (continuación)");
       return v;
     }

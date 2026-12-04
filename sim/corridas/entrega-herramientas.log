@@ -16,3 +16,65 @@
 [ 132s]   buscador Q5: 48 resultados → 12 candidatas
 [ 135s]   buscador Q8: 46 resultados → 12 candidatas
 [ 139s]   buscador Q7: 48 resultados → 12 candidatas
+[ 195s] descarga: 59/64 ok (21 vía Exa Contents)
+[ 235s]   triador: salida inválida (no cumple el esquema triaje: /veredictos/3 must NOT have additional properties), reintento 1
+[ 285s] triaje: 37 relevantes, 3 dudosas, 18 descartadas
+[ 285s] lectura: 3 dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)
+[ 305s]   lector S4,S6: 8 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: S6 (solo aporta una mención cualit
+[ 323s]   lector S15,S16: **8 afirmaciones aceptadas, 1 rechazada; fuentes sin datos útiles: ninguna.**
+[ 328s]   lector S1,S2: 9 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S1 y S2 aportaron datos).
+[ 340s]   lector S7,S14: **17 afirmaciones aceptadas (una de ellas duplicada: Keras 3.0 quedó registrada dos veces en S7), 3 
+[ 345s]   lector S20,S21: **15 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.**
+[ 376s]   lector S22,S23: 16 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 379s]   lector S24,S25: **11 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S24 y S25 aportaron da
+[ 392s]   lector S29,S30: **12 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.**
+[ 406s]   lector S33,S36: 10 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 421s]   lector S27,S28: **18 afirmaciones aceptadas, 7 rechazadas** (rechazos: 1 por fallo de esquema en fecha_dato y 6 por 
+[ 434s]   lector S31,S32: **11 afirmaciones aceptadas, 3 rechazadas** (1 por fragmento no literal —la frase sobre la instalaci
+[ 451s]   lector S39,S40: 11 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 464s]   lector S43,S47: 10 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S43 solo aporta datos so
+[ 478s]   lector S37,S38: **Resultado**
+[ 487s]   lector S41,S42: 17 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 490s]   lector S48,S50: 18 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S48 y S50 aportaron dato
+[ 494s]   lector S52,S53: Se leyeron ambas fuentes completas (S52 es solo un abstract de 1166 caracteres; S53 de 8122 caracter
+[ 512s]   lector S58: 6 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 516s]   lector S54,S55: He leído S54 (dos ventanas) y S55 (completa) y registrado afirmaciones útiles para Q8 y Q7.
+[ 676s] cotejador: +5 contradicciones
+[ 701s] huecos: BUSQUEDA (abiertas 6)
+[ 701s] ronda 2: búsqueda en 6 subpreguntas
+[ 737s]   buscador Q1: 47 resultados → 10 candidatas
+[ 761s]   buscador Q3: 42 resultados → 10 candidatas
+[ 777s]   buscador Q4: 47 resultados → 9 candidatas
+[ 798s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 806s]   buscador Q7: 45 resultados → 10 candidatas
+[ 811s]   buscador Q5: 48 resultados → 11 candidatas
+[ 820s]   buscador: salida inválida (no cumple el esquema candidatas: / must have required property 'elegidas'; / must NOT have additional properties), reintento 1
+[ 838s]   buscador Q8: 46 resultados → 12 candidatas
+[ 888s] descarga: 41/48 ok (9 vía Exa Contents)
+[ 946s] triaje: 26 relevantes, 1 dudosas, 13 descartadas
+[ 946s] lectura: 1 dudosas no se leen (sus subpreguntas ya tienen ≥2 relevantes)
+[ 974s]   lector S59,S62: 10 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S59: 7 afirmaciones; S62
+[ 975s]   lector S68,S71: 11 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S71 aporta solo 3 datos 
+[ 984s]   lector S66,S67: 11 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[ 992s]   lector S64,S65: **Resumen de lectura**
+[1017s]   lector S75,S76: 13 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[1028s]   lector S77,S78: 12 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna (S77 aporta el conjunto d
+[1038s]   lector S73,S74: **13 afirmaciones aceptadas, 1 rechazada (recuperada en el reintento); fuentes sin datos útiles: nin
+[1043s]   lector S30,S72: **14 afirmaciones aceptadas (12 en el primer lote: A343–A354; A361–A362 en el segundo), 6 rechazadas
+[1064s]   lector S82,S84: 13 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[1081s]   lector S79,S81: 10 afirmaciones aceptadas, 7 intentos rechazados por formato de fecha (todos reintentados y aceptado
+[1094s]   lector S88,S90: He leído ambas fuentes completas (S88 en dos ventanas; S90 en una, es muy breve).
+[1114s]   lector S91,S92: 17 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[1119s]   lector S86,S87: 16 afirmaciones aceptadas, 0 rechazadas; fuentes sin datos útiles: ninguna.
+[1341s] cotejador: +2 contradicciones
+[1515s] redactor v1: informe v1 guardado, 238 citas distintas (425 referencias en el texto).
+[1763s] verificador: 238 citas; no_respalda=0 parcial=5
+[1904s] redactor v2: informe v2 guardado, 425 citas.
+[2202s] verificador: 238 citas; no_respalda=0 parcial=3
+[2343s]   director: salida inválida (RECHAZADO: 9 frase(s) con cifras sin cita [A#]: «La estimación de recursos saltó de 19,8% en 2024 y 20,9% en 2025 a 33,4), reintento 1
+[2497s]   director: salida inválida (RECHAZADO: 1 frase(s) con cifras sin cita [A#]: «**Encuesta de Jupyter 2026.** Tiene 542 respuestas y una muestra inclin), reintento 2
+[2632s]   director: se eliminaron 6 frases con cifras sin cita (último recurso)
+[2632s]   director: salida inválida (no cumple el esquema final: /limitaciones/5 must NOT have more than 400 characters), reintento 3
+[2632s]   director FALLÓ la revisión final (director: 3 salidas inválidas: no cumple el esquema final: /limitaciones/5 must NOT have more than 400 characters); se entrega el borrador verificado
+[2745s] revisor en frío: con_observaciones (8 hallazgos)
+[2745s] ENTREGADA en 45.7 min → /Users/miguelangelquispetito/Developer/pi-investiga/investigaciones/2026-12-04-cuales-son-las-herramientas-de-software--9ea55e/informe.md
