@@ -136,3 +136,22 @@ test("cadena de buscadores: si el primero falla o no trae nada, usa el siguiente
   assert.equal(r.errores.length, 2);
   assert.equal(parsearSearxng({ results: [{ url: "https://bcrp.gob.pe", title: "BCRP", content: "tasa 5%" }, { url: "javascript:x" }] }, "q").length, 1);
 });
+import { seriesRelevantes, periodo, documentoSerie, CATALOGO } from "../src/datos/bcrp.ts";
+test("BCRP: selección de series, periodo y documento citable", () => {
+  assert.deepEqual(seriesRelevantes("¿Cuál fue la inflación de Perú en 2024?").map((s) => s.codigo), ["PN01273PM"]);
+  assert.ok(seriesRelevantes("tasa de referencia del BCRP en 2024").some((s) => s.codigo === "PD04722MM"));
+  assert.deepEqual(seriesRelevantes("inflación en Argentina 2024"), []); // el BCRP solo informa sobre Perú
+  const ipc = CATALOGO.find((s) => s.codigo === "PN01273PM")!;
+  assert.deepEqual(periodo(ipc, "inflación de 2024"), ["2023-1", "2024-12"]);
+  const pbi = CATALOGO.find((s) => s.codigo === "PM04863AA")!;
+  assert.deepEqual(periodo(pbi, "PBI 2024"), ["2023", "2024"]);
+  const doc = documentoSerie(ipc, { config: { series: [{ name: "IPC (var% 12 meses)" }] }, periods: [{ name: "Nov.2024", values: ["2.27"] }, { name: "Dic.2024", values: ["1.96630270142824"] }, { name: "Ene.2025", values: ["n.d."] }] }, "https://x");
+  assert.ok(doc);
+  assert.match(doc!.texto, /Dic\.2024: 1\.97 %/);
+  assert.equal(doc!.ultimo, "Dic.2024: 1.97 %");
+  assert.doesNotMatch(doc!.texto, /n\.d\./);
+});
+import { primerObjetoJSON } from "../src/datos/bcrp.ts";
+test("BCRP: tolera HTML de advertencias de PHP después del JSON", () => {
+  assert.deepEqual(JSON.parse(primerObjetoJSON('{"a":{"b":"x}y"}}<br />\n<font size=\'1\'><table>{basura}</table>')), { a: { b: "x}y" } });
+});

@@ -7,6 +7,7 @@ import { Evidencia } from "../evidencia/db.ts";
 import { descargar } from "../web/descargar.ts";
 import { buscarVarias, contenidoExa, ExaSinCuota } from "../web/buscar.ts";
 import { normalizar } from "../evidencia/normalizar.ts";
+import { seriesRelevantes, periodo, consultarSerie } from "../datos/bcrp.ts";
 import { validar } from "../comun/validar.ts";
 
 export const RAIZ = join(import.meta.dirname, "..", "..");
@@ -365,6 +366,28 @@ export async function investigar(cfg: Config): Promise<Resultado> {
       ev.transicion("DESCARGA");
       const cands = ev.candidatasParaDescargar(K[profundidad]);
       const nuevas: { fuente: number; sub: string }[] = [];
+
+      // Perfil finanzas: series oficiales del BCRP por su API (bcrp.gob.pe bloquea bots; la API es la vía correcta).
+      if (perfil === "finanzas" || process.env.PI_INVESTIGA_BCRP === "1") {
+        const porCodigo = new Map<string, number | null>();
+        let n = 0;
+        for (const sp of abiertas) {
+          const texto = `${pregunta} ${sp.texto} ${sp.criterio} ${sp.consultas.join(" ")}`;
+          for (const serie of seriesRelevantes(texto)) {
+            try {
+              if (!porCodigo.has(serie.codigo)) {
+                const [ini, fin] = periodo(serie, `${pregunta} ${sp.texto}`);
+                const r = await consultarSerie(serie, ini, fin);
+                porCodigo.set(serie.codigo, r.doc ? ev.guardarFuente({ url: r.url, titulo: r.doc.titulo, autor: "BCRP", fechaPublicacion: null, texto: r.doc.texto }, 5, sp.id) : null);
+                if (r.doc) n++;
+              }
+              const fid = porCodigo.get(serie.codigo);
+              if (fid) { ev.guardarFuente(ev.leerFuenteCompleta(fid), 5, sp.id); nuevas.push({ fuente: fid, sub: sp.id }); }
+            } catch (e) { log(`  BCRPData ${serie.codigo}: ${(e as Error).message.slice(0, 100)}`); porCodigo.set(serie.codigo, null); }
+          }
+        }
+        if (n) log(`BCRPData: ${n} series oficiales agregadas como fuentes (${[...porCodigo.entries()].filter(([, v]) => v).map(([k]) => k).join(", ")})`);
+      }
       let porExa = 0;
       await todas(cands.map((c) => sem(async () => {
         try {

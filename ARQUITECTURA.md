@@ -357,7 +357,9 @@ Plan (Director) → BUSQUEDA (SearXNG → Exa) → buscador puntúa por índice 
 |---|---|---|
 | Buscadores intercambiables | `src/web/buscar.ts` | Cadena por consulta: `PI_INVESTIGA_BUSCADORES` (por defecto `searxng,exa`). SearXNG en el PC (`C:\Users\Admin\searxng`, tarea programada "SearXNG", solo localhost) vía `scripts/tunel-searxng.sh`; si no responde, Exa |
 | Exa Contents | `contenidoExa()` | Respaldo cuando la descarga directa falla (~$1 por 1.000 páginas). Solo con clave propia |
-| Anti-bots | `descargar.ts` | Se reconoce (Imperva, Cloudflare, CAPTCHA) y se informa; **no se evade**. Ej.: bcrp.gob.pe → usar su API estadística oficial (pendiente) |
+| Anti-bots | `descargar.ts` | Se reconoce (Imperva, Cloudflare, CAPTCHA) y se informa; **no se evade**. Ej.: bcrp.gob.pe → API estadística oficial |
+| BCRPData | `src/datos/bcrp.ts` | Perfil `finanzas` (o `PI_INVESTIGA_BCRP=1`): series oficiales verificadas (IPC, tasa de referencia, PBI, tipo de cambio, RIN, expectativas, cobre) elegidas por palabras clave de cada subpregunta y guardadas como fuentes citables, una línea por periodo |
+| Túnel a SearXNG | `~/Library/LaunchAgents/com.pi-investiga.tunel-searxng.plist` | Servicio de launchd: arranca al iniciar sesión y se reabre si se cae; registro en `~/Library/Logs/pi-investiga-tunel.log` |
 | Triaje | rol `triador`, `schemas/triaje.json`, tabla `triaje` | DeepSeek con razonamiento bajo; muestra = inicio + ventana con los términos de la subpregunta |
 | Tu criterio | `rubricas/<perfil>.md` + `rubricas/ejemplos.json` | v0 escrita por Claude; reemplazar con la del usuario. Hasta 10 ejemplos del perfil por llamada |
 | Calibración | `evals/calibrar.ts exportar/importar` | Cada desacuerdo con "Por qué" se vuelve un ejemplo nuevo; informa el % de acuerdo |

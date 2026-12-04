@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Abre (si no está abierto) el túnel SSH al SearXNG del PC: Mac 127.0.0.1:8888 → PC 127.0.0.1:8888.
+# Normalmente no hace falta: el servicio de launchd com.pi-investiga.tunel-searxng lo mantiene abierto.
 # SearXNG corre en el PC (C:\Users\Admin\searxng, tarea programada "SearXNG") y escucha solo en localhost.
 PC=${PI_INVESTIGA_PC:-Admin@192.168.1.37}
 if curl -s -m 3 -o /dev/null "http://127.0.0.1:8888/healthz"; then echo "túnel ya abierto"; exit 0; fi

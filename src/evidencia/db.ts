@@ -191,6 +191,13 @@ export class Evidencia {
       group_concat(fs.subpregunta_id) as subpreguntas from fuente f left join fuente_subpregunta fs on fs.fuente_id = f.id group by f.id order by f.id`).all() as any[]);
   }
 
+  /** Datos completos de una fuente para volver a vincularla a otra subpregunta (guardarFuente es idempotente). */
+  leerFuenteCompleta(id: number) {
+    const f = this.db.prepare("select url, titulo, autor, fecha_publicacion, texto_normalizado from fuente where id = ?").get(id) as any;
+    if (!f) throw new Error(`fuente inexistente: S${id}`);
+    return { url: f.url, titulo: f.titulo, autor: f.autor, fechaPublicacion: f.fecha_publicacion, texto: f.texto_normalizado };
+  }
+
   leerFuente(id: number, desde = 0, hasta = desde + 30000) {
     const f = this.db.prepare("select id, url, titulo, fecha_publicacion, texto_normalizado from fuente where id = ?").get(id) as any;
     if (!f) throw new Error(`fuente inexistente: S${id}`);
