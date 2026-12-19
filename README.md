@@ -49,3 +49,7 @@ npm install
 npm test        # 23 pruebas
 npm run mcp     # servidor MCP de evidencia
 ```
+
+## Cómo lo construí
+
+Lo construí con Claude Code como copiloto. Yo definí la arquitectura (`ARQUITECTURA.md`), los contratos y las métricas, y la IA escribió la mayor parte del código. Cada cambio se aceptó solo si mejoraba las evals. La bitácora `sim/HALLAZGOS.md` registra cada problema que apareció en corridas reales y cómo se resolvió.
